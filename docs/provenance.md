@@ -36,7 +36,7 @@ sibling path such as `../agents/comment-sicko.md` is relative to it.
 under `skills/` must map to exactly one record. The `cursor` record maps
 `skills/pstack/` to cursor/plugins at `root` `pstack`, and records the scope and
 the status and SHA-256 of every file under `pstack/agents` and `pstack/docs` at
-the cursor pin `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`. The checks below run
+the cursor pin `398a4386fc824cb5e5aa538b156fccc93c73857a`. The checks below run
 once per record, with that upstream's checkout in `PSTACK_<UPSTREAM>_SOURCE`.
 To move skills between folders, run `node scripts/move-skills.mjs <folder>
 <skill>...`: it moves them with `git mv` and rewrites the `../` links between
@@ -550,7 +550,7 @@ upstream pstack, recorded separately from the Wave 1 role fixture in
 | Key | Repository | Commit | Root |
 | --- | --- | --- | --- |
 | mimir | https://github.com/casualjim/pi-mimir | `f07dd981f62c9c994a5d043ede67d6c63c721454` | `packages/pi-pstack/skills` |
-| cursor | https://github.com/cursor/plugins | `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` | `pstack/skills` |
+| cursor | https://github.com/cursor/plugins | `398a4386fc824cb5e5aa538b156fccc93c73857a` | `pstack/skills` |
 
 | Destination | Primary source | Status |
 | --- | --- | --- |

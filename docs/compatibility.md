@@ -2,6 +2,14 @@
 
 Status: pi-herdr-pstack `1.1.0`, on pi-herdr-agents `>=3.10.0`: pstack's skills, Matt Pocock's skills and the skills merged from both, with poteto-mode's playbooks (the README lists them).
 
+## Current upstream sync
+
+The post-1.1.0 cursor/plugins sync uses `398a4386fc824cb5e5aa538b156fccc93c73857a`
+at `pstack/skills` with pi-mimir still frozen at
+`f07dd981f62c9c994a5d043ede67d6c63c721454`. Lean support in `statechart`
+requires a preinstalled Lean `v4.34.1` toolchain; TLA+ still uses the pack
+`tla-ts` dependency and no Java.
+
 ## Host baseline
 
 The compatibility baseline is the published **pi-herdr-agents `3.10.0`**

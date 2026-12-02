@@ -6,6 +6,7 @@ import {
 	readFileSync,
 	rmSync,
 	symlinkSync,
+	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -80,5 +81,43 @@ describe("statechart via tla-ts without Java", () => {
 		const report = join(out, "report.md");
 		assert.ok(existsSync(report), "report.md missing");
 		assert.match(readFileSync(report, "utf8"), /Inv/);
+	});
+});
+
+describe("statechart Lean replay without a Lean install", () => {
+	it("renders facts, lemma and proof charts from recorded Lean facts", () => {
+		const facts = join(
+			PACK_ROOT,
+			"test/fixtures/statechart/WithSorry.facts.json",
+		);
+		assert.ok(existsSync(facts), "WithSorry.facts.json fixture missing");
+		const input = join(scratch, "WithSorry.lean");
+		writeFileSync(input, "-- replay input placeholder\n");
+		const out = join(scratch, `lean-${Date.now()}`);
+		const result = spawnSync(
+			process.execPath,
+			[
+				"--disable-warning=ExperimentalWarning",
+				ENTRY,
+				input,
+				"WithSorry.main",
+				"--out",
+				out,
+			],
+			{
+				encoding: "utf8",
+				env: { ...process.env, STATECHART_LEAN_REPLAY: facts },
+			},
+		);
+		assert.equal(
+			result.status,
+			1,
+			`expected exit 1 (unproven proof); got ${result.status}\nstdout:\n${result.stdout}\nstderr:\n${result.stderr}`,
+		);
+		for (const name of ["facts.json", "lemmas.mmd", "proof.mmd", "report.md"])
+			assert.ok(existsSync(join(out, name)), `${name} missing`);
+		const report = readFileSync(join(out, "report.md"), "utf8");
+		assert.match(report, /Audit findings: 2 unproven paths\./);
+		assert.match(report, /WithSorry\.bad_helper/);
 	});
 });

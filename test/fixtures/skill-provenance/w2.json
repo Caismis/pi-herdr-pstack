@@ -9,14 +9,14 @@
 		},
 		"cursor": {
 			"repository": "https://github.com/cursor/plugins",
-			"commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+			"commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
 			"root": "pstack/skills"
 		}
 	},
 	"files": [
 		{
 			"path": "skills/pstack/poteto-mode/SKILL.md",
-			"sha256": "754535225c7ae1278f69343ef009c23e188f3a8c201d898ab621f621a12794a9",
+			"sha256": "41b34bfc29f03c0538a59e99ea2459f652e32aa3c11c2adc3c50279469327f26",
 			"status": "adapted",
 			"sources": [
 				{
@@ -28,7 +28,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/SKILL.md",
-					"sha256": "c1816b328fa174361dfb719f31ecc264991c8f020b0ba971ea79ca223c79c047",
+					"sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
 					"use": "context"
 				}
 			],
@@ -48,7 +48,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/autonomous-run.md",
-					"sha256": "e74323411b5a760ffa7393d908d07fed420c68f8dc2aed1267505eaeadf130f2",
+					"sha256": "613c7b3079779ecfa27e1fb41a082711b5a1207e720b87f75c3aaa9b25aac480",
 					"use": "context"
 				}
 			],
@@ -68,7 +68,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/bug-fix.md",
-					"sha256": "e58b534e020e19629cd47c15e4210e594edfacea212af1e558a1d55bd311b5b3",
+					"sha256": "eef68686ea0128d36979c39ce88f5cd5c248eb4e58f1ca3229692b9902961170",
 					"use": "context"
 				}
 			],
@@ -88,7 +88,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/feature.md",
-					"sha256": "f52d323f38a1ac2e8ab21b35e34bb10ab315436badfb74aa84bc466ee2ca522b",
+					"sha256": "beb7b527049eab12052deac8a32e6ee7f6cf26e7ebffb3c3f5d6cead1ec7df7e",
 					"use": "context"
 				}
 			],
@@ -128,7 +128,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/opening-a-pr.md",
-					"sha256": "b22b7ad7cd102b99d334f4399ae1dba78e0aaf4bee2d5241fda71753c7ce48f9",
+					"sha256": "a14cf04833cd6a3eb899fb8814759c937294d0faa3da1ef09d568f45002026b4",
 					"use": "context"
 				}
 			],
@@ -168,7 +168,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/perf-issue.md",
-					"sha256": "bde825b47f11191ed396a5e3237a25e3b0a4d008ab1e09fbf4b74f5b0da198b1",
+					"sha256": "0eb3130e34798cdc0971eb1b3582856cb81023ccab0abeb64301458660be15a1",
 					"use": "context"
 				}
 			],
@@ -209,7 +209,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/refactoring.md",
-					"sha256": "38a25e96ec0eabb86bdbfe53927d80bf26a786dac5f7f5bf505ae36f24802add",
+					"sha256": "f11ff3c3ff0ea09d3ce2db0a3c11be3a3c11c279c04b83324723d0e0f984755b",
 					"use": "context"
 				}
 			],
@@ -229,7 +229,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/runtime-forensics.md",
-					"sha256": "3463372b578c28f27c236f2627f09b5c5b1e85e86db7399fb984f3892fb450f5",
+					"sha256": "79634d9bbc1a6fef3fa5c852c1c723d525f7fab45568e9637121e4afc058405f",
 					"use": "context"
 				}
 			],
@@ -249,7 +249,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/session-pickup.md",
-					"sha256": "d194f2a7ef392c1598ef3f0e3b561370ca25c2c7a78308007af4aa46ada8ee12",
+					"sha256": "15a6b61eeb89e2dd66ab8254f7c6807694a06eb103342983a7620f10c942ecf9",
 					"use": "context"
 				}
 			],
@@ -269,7 +269,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/trace-forensics.md",
-					"sha256": "ef0bbf79856a4ae1a8993d54c1a1da159cb97623941b652c0069cf75a017e0f5",
+					"sha256": "a2d5e20b544835755407b9bdd945e2b595d2e5f826b44c438cbadf92e7efd797",
 					"use": "context"
 				}
 			],
@@ -289,7 +289,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/SKILL.md",
-					"sha256": "c1816b328fa174361dfb719f31ecc264991c8f020b0ba971ea79ca223c79c047",
+					"sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
 					"use": "derived"
 				}
 			],
@@ -329,7 +329,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/SKILL.md",
-					"sha256": "c1816b328fa174361dfb719f31ecc264991c8f020b0ba971ea79ca223c79c047",
+					"sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81",
 					"use": "derived"
 				}
 			],
@@ -368,6 +368,20 @@
 			"explanation": "New W4 C0 methodology file (docs/plans/14-wave4-contract.md, 'What an honest Pi port means', items 1-7). Freezes the shared fan-out protocol that the W4 skills and playbooks cite instead of restating: parent-only fan-out with a visible checklist and synthesis after every terminal result; fixed prompts in systemPrompt and filled templates in task with the delegation.md prompts, always fork:false; task-category models for ordinary seats and exact distinct-family picks for diversity seats with a disclosed same-family fallback; one subagent_cancel then one fresh replacement for stalls, never polling; worktrees from committed HEAD for writers; the one-shot watcher child as the only wait primitive; caller_ping at authorization boundaries and cancel-all on stop or hold. Derived from the upstream hub's Subagents rules and the orchestrate, babysit and autopilot-full playbooks' fan-out, wait and stop behavior, rewritten for the public pi-herdr-agents surface; no upstream text is copied. W4 reconcile: section 2 says a fixed prompt goes verbatim in systemPrompt even when it carries placeholder tokens, with their values in task (architect runner, interrogate reviewer, reflect reviewers), and names the template examples (how explorer and explainer, why investigator and synthesizer). Adds the host facts from the real-Herdr W4 gates at 7d35371: a child without tools sees MCP tools and a restricted child does not (G5); a bare child is delivered before any grandchild finishes and the grandchild's result reaches no one, so children are leaves by host fact (G7); an ordinary child exits after caller_ping, so the ping carries everything (G6b); a blocked watcher draws one informational no-progress advisory per idle minute, which is not a stall, and each watch arm is bounded (G4). Wave 4 fix round: watcher waits require a wall-clock timeout or enforced step cap (--interval is only cadence), and the nested-delegation exception is removed. G6: ordinary seats name judgment and prose synthesis as task:architecture with thinking high or above, and point at the delegation.md preflight before recon or review seats. Diversity seats include reflect's tooling lens, whose family differs from the first model listed for architecture under Task-category shortlists; a later architecture candidate that matches that family is relabeled context-isolated. #35 (ADR-0001): Launch names thinking as omitted on a task:<category> with configured thinking; judgment synthesis keeps high or above only without configured architecture thinking; /setup-pstack writes the categories and their thinking; the explorer template example omits thinking, and the watcher keeps thinking minimal as a stated deliberate override."
 		},
 		{
+			"path": "skills/pstack/poteto-mode/worker.md",
+			"sha256": "57ceed89dc7f47297cfaf26a564ddf0e48d8eabf60134b381d334461f575f201",
+			"status": "adapted",
+			"sources": [
+				{
+					"source": "cursor",
+					"path": "poteto-mode/worker.md",
+					"sha256": "d051060527ab1649fb1e69d1e7d416950264f9955c3de3635c0d63569f1b90d8",
+					"use": "primary"
+				}
+			],
+			"explanation": "Copied from the Cursor worker rules at the sync pin. Pi authorization boundaries are explicit: a pull request is opened only when the brief authorizes one, and otherwise pushes and pull requests stay unauthorized."
+		},
+		{
 			"path": "skills/pstack/setup-pstack/SKILL.md",
 			"sha256": "bd34079bf447bab23f0e145626058a508b26100bbd756637155b1414549292e4",
 			"status": "adapted",
@@ -375,7 +389,7 @@
 				{
 					"source": "cursor",
 					"path": "setup-pstack/SKILL.md",
-					"sha256": "4c53ea532bbfc429833c8cf5480a0fffcd10c3e32bc26256feff3d7ee7c9da85",
+					"sha256": "9347e6a17d41c92fd9d57e689c63d81defbd63df18dbcd5e9858ab03de5994ea",
 					"use": "primary"
 				}
 			],
@@ -516,13 +530,6 @@
 			"sha256": "266d157fb5230bbd6618c752f99dc8fdfa44c842cb8acc250ea7c4ee2d0fdb1f",
 			"disposition": "Excluded: direct worktree pruning that can bypass pi-herdr-agents managed-worktree ownership. Replaced in W4 by playbooks/worktree-cleanup.md: a worktree_list inventory and per-path worktree_remove (or git worktree remove) only under explicit authorization.",
 			"explanation": "Documented disposition, not a runnable missing dependency. No shipped W2 file references this script."
-		},
-		{
-			"source": "cursor",
-			"path": "poteto-mode/scripts/check-plan.test.ts",
-			"sha256": "848d321f2b76299d1b2d7bb46c929dbaebef08ca4ba8669dbe09d1d5c86f96e2",
-			"disposition": "Flagged at the f713f14 pin: new bun check-plan tests. The shipped checker is check-plan.mjs with test/scripts.test.ts. Other orch/watch-pr/bootstrap scripts stay excluded.",
-			"explanation": "New upstream script at this pin, accounted so the skills-root inventory check stays closed. Not shipped."
 		}
 	]
 }

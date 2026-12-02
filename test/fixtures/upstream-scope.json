@@ -12,7 +12,7 @@
 			"upstream": "cursor",
 			"folder": "skills/pstack",
 			"repository": "https://github.com/cursor/plugins",
-			"commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+			"commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
 			"root": "pstack",
 			"inScope": ["agents", "docs", "skills"],
 			"outOfScope": [
@@ -60,19 +60,19 @@
 				},
 				{
 					"path": "agents/poteto-agent.md",
-					"sha256": "979f18abd000d185a0b4c41a2a4111c0910596a7f5c81cbb571885bc721b2bf7",
+					"sha256": "369065b46c217a5898cb1a400652c3399449252f4d5dbf8937eb8d4922d3cf6b",
 					"status": "excluded",
 					"reason": "Named role routed through subagent_type. Pstack ships no named roles and delegates are deliberately bare (docs/provenance.md, Wave 2: role removal)."
 				},
 				{
 					"path": "docs/guide/01-setup.md",
-					"sha256": "fb5e396ce97648b3bc17ac19f93faa3a85bd01b02e06c05aa96ae9a74b351060",
+					"sha256": "86f1343beb84df874b9f31b9ad53dc85852a68b004cd974fb37ee130f252de0c",
 					"status": "excluded",
 					"reason": "User guide excluded under decision Q1; see docs/provenance.md."
 				},
 				{
 					"path": "docs/guide/02-poteto-mode.md",
-					"sha256": "063fb7013479c604be7dc39b67cf6c533be246d240c89e2cb18ed933a419e885",
+					"sha256": "264e3127a8fdfa6e3e2ac64645ae81e4f5fb8a3e6f00d5f98f7ffc528c8da8ff",
 					"status": "excluded",
 					"reason": "User guide excluded under decision Q1; see docs/provenance.md."
 				},
@@ -84,25 +84,25 @@
 				},
 				{
 					"path": "docs/guide/04-design.md",
-					"sha256": "74aef7ae71766215f3b00ab637923c427512a8c11ffdb40fd001971285e3869e",
+					"sha256": "e41952810df24c07a21ad10ebc2674a3350a03d4961a273fb6f681de87150a13",
 					"status": "excluded",
 					"reason": "User guide excluded under decision Q1; see docs/provenance.md."
 				},
 				{
 					"path": "docs/guide/05-build-and-clean.md",
-					"sha256": "1284e80595ae4f214dfa7c5c5f7758ff90a47b3273aa7b8142e51e574f5c5290",
+					"sha256": "4a0538dc0e52632a8871be9957e8177adaca6f5fa254f0bbb31d30b921d0cd1c",
 					"status": "excluded",
 					"reason": "User guide excluded under decision Q1; see docs/provenance.md."
 				},
 				{
 					"path": "docs/guide/06-verify-and-ship.md",
-					"sha256": "3f761af6629969d1d7d957c6a2cdadb41f1c098c14d6bbe8c2a5d3855a4b4409",
+					"sha256": "994366cec9bd2ad73e32ab3bcea516d0f063f848602efb32c51ebf801e526a8b",
 					"status": "excluded",
 					"reason": "User guide excluded under decision Q1; see docs/provenance.md."
 				},
 				{
 					"path": "docs/guide/07-overnight.md",
-					"sha256": "0ec096f152aaa744cb93e581cc6bd972aa32986d00c560e94a02bc1147e972fb",
+					"sha256": "5bd1a4336b09947832d3b58afb22bcdfbe698ff76c1bdaab23af545f04cf8e60",
 					"status": "excluded",
 					"reason": "User guide excluded under decision Q1; see docs/provenance.md."
 				},
@@ -114,7 +114,7 @@
 				},
 				{
 					"path": "docs/guide/09-make-it-yours.md",
-					"sha256": "50642f7f894988f7c263700f46478e7aed7eb94a257683350d91a9a0d70dc141",
+					"sha256": "4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a",
 					"status": "excluded",
 					"reason": "User guide excluded under decision Q1; see docs/provenance.md."
 				},
@@ -168,7 +168,7 @@
 				},
 				{
 					"path": "docs/harness/claude-code.md",
-					"sha256": "56d732c4b2375e355b5316a8467f080b73f2a4e36124db96155f4c1c66edee11",
+					"sha256": "289a9127a3597d7b3fbbe10c40aea4aea3f15cd5361a75be43806a07b96f634f",
 					"status": "excluded",
 					"reason": "Claude Code harness adapter; Cursor/Claude-Code platform-specific. This pack stays Pi/pi-herdr-agents only and does not ship harness adapters (docs/provenance.md)."
 				}

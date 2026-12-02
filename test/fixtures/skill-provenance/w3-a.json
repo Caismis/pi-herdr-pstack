@@ -9,7 +9,7 @@
 		},
 		"cursor": {
 			"repository": "https://github.com/cursor/plugins",
-			"commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+			"commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
 			"root": "pstack/skills"
 		}
 	},
@@ -82,7 +82,7 @@
 				{
 					"source": "cursor",
 					"path": "principle-attack-the-premise/SKILL.md",
-					"sha256": "6a932884daad4aa189e9b5d1665226bbc75621d4d2a398fd4003bebd382f4599",
+					"sha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
 					"use": "context"
 				}
 			],
@@ -186,7 +186,7 @@
 				{
 					"source": "cursor",
 					"path": "principle-fix-root-causes/SKILL.md",
-					"sha256": "8df3c8c3fe57eb0055a5c8efab8ab144557fdf301da70b1cdc77a3a3ef3f3052",
+					"sha256": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb",
 					"use": "context"
 				}
 			],
@@ -248,7 +248,7 @@
 				{
 					"source": "cursor",
 					"path": "principle-make-operations-idempotent/SKILL.md",
-					"sha256": "7aa9327cf1f1aa057e95d47a0a78bd88a8f9d556b608866fee939d455a53a019",
+					"sha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
 					"use": "context"
 				}
 			],
@@ -408,7 +408,7 @@
 				{
 					"source": "cursor",
 					"path": "principle-test-behavior-not-implementation/SKILL.md",
-					"sha256": "f7223698623b6a26fea49c751e466b38e6691b1f32ce841d3983e7ffbe2b74a6",
+					"sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
 					"use": "context"
 				}
 			],

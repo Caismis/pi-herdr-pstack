@@ -9,7 +9,7 @@
 		},
 		"cursor": {
 			"repository": "https://github.com/cursor/plugins",
-			"commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+			"commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
 			"root": "pstack/skills"
 		},
 		"mattpocock": {
@@ -228,14 +228,14 @@
 		},
 		{
 			"path": "skills/merged/poteto-help/SKILL.md",
-			"sha256": "f206e5e192767dc0646fc70e4fc017f97bc977229198a79b70da253a8d389cc1",
+			"sha256": "f95449e994158ed100fd3c5683693329813037760c89fb586720572fd02ad5dd",
 			"status": "adapted",
 			"sources": [
 				{
 					"source": "cursor",
 					"path": "poteto-help/SKILL.md",
-					"sha256": "5b14be54fc543b8f282953febc641f19f03919e7f77858347baa6957522f0c51",
-					"blob": "8e4c506a7340f940fb39237c9b871deace7adfc7",
+					"sha256": "44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b",
+					"blob": "f69ac355506926e2b6a5eeaf1515877be9c40a68",
 					"use": "primary"
 				},
 				{
@@ -293,8 +293,8 @@
 				{
 					"source": "cursor",
 					"path": "poteto-help/SKILL.md",
-					"sha256": "5b14be54fc543b8f282953febc641f19f03919e7f77858347baa6957522f0c51",
-					"blob": "8e4c506a7340f940fb39237c9b871deace7adfc7",
+					"sha256": "44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b",
+					"blob": "f69ac355506926e2b6a5eeaf1515877be9c40a68",
 					"use": "merged"
 				}
 			],
@@ -315,5 +315,7 @@
 			],
 			"explanation": "Matt's phase-boundaries tree with its five options, five ordered questions, the primary-and-secondary-source table and the judgement-call note kept. Pi adaptations, said in a new intro line: /clear became /new (the old session stays resumable with /resume), /handoff became /skill:handoff, a subagent is a pi-herdr-agents subagent launch with an explicit model and a worktree only for a parallel writer, and /compact carries on from the summary in the same session. 'Claude → Codex' became 'another agent tool than Pi'."
 		}
-	]
+	],
+	"planned": [],
+	"excluded": []
 }
