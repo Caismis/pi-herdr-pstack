@@ -220,6 +220,7 @@ const W2_FILES = [
 	"skills/pstack/poteto-mode/references/authorization.md",
 	"skills/pstack/poteto-mode/references/bugbot-triage.md",
 	"skills/pstack/poteto-mode/references/delegation.md",
+	"skills/pstack/poteto-mode/worker.md",
 	...BASE_PLAYBOOKS.map(
 		(name) => `skills/pstack/poteto-mode/playbooks/${name}.md`,
 	),
@@ -578,8 +579,8 @@ describe("shipped skill tree", () => {
 	it("matches the canonical inventory partition and statuses", () => {
 		assert.equal(inventory.schemaVersion, 2);
 		assert.equal(inventory.skills.length, inventory.expectedSkillCount);
-		assert.equal(inventory.skills.length, 80);
-		assert.equal(pstackRows.length, 54);
+		assert.equal(inventory.skills.length, 81);
+		assert.equal(pstackRows.length, 55);
 		assert.deepEqual(
 			mergedRows.map(({ name }) => name),
 			["poteto-help", "prototype", "tdd", "teach"],
@@ -588,7 +589,7 @@ describe("shipped skill tree", () => {
 			pstackRows.filter(({ wave }) => wave.startsWith(prefix)).length;
 		assert.deepEqual(
 			["W2", "W3-A", "W3-B", "W4-A", "W4-B"].map(count),
-			[2, 28, 7, 8, 9],
+			[2, 28, 7, 8, 10],
 		);
 		for (const row of pstackRows) {
 			assert.ok(["planned", "shipped"].includes(row.status), row.name);

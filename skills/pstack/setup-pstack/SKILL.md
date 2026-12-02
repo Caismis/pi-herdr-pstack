@@ -21,32 +21,34 @@ The brief's "Authenticated models" list is the dependable source: every exact `p
 
 The brief's "Current choices" are the saved choices: for each category, its ordered model list and its thinking level, where `null` means not set. There are no skill defaults, so an unset category needs a choice. A saved model that is not in the authenticated list cannot be written back. Drop it.
 
+For any saved `max`, including one from the retired `unlimited` budget, propose `xhigh` and name each affected category. Do not write the change without approval.
+
 ### 3. Budget, map, and confirm
 
-**(a) Ask for a budget.** If the user's request in the brief already names one, use it. Otherwise ask with these four options and these exact labels, as a numbered list, and wait for the answer. When every category has the same saved thinking and it is one of the four targets, name that budget as the current one; otherwise say the saved thinking is mixed or not set.
+**(a) Ask for a budget.** Use a supported budget named in the brief. For `unlimited` or `max`, explain the `xhigh` cap. If there is no supported choice, offer these three labels in a numbered list and wait for the answer. When every category has the same saved thinking and it is one of the three targets, name that budget as the current one; otherwise say the saved thinking is mixed or not set.
 
-- `unlimited — max reasoning`
 - `large — xhigh reasoning`
 - `medium — high reasoning`
 - `small — medium reasoning`
 
-**(b) Apply it.** Build the working table from the current choices. The budget changes thinking only, never models: `unlimited`, `large`, `medium` and `small` set every category's thinking to `max`, `xhigh`, `high` or `medium`. The host clamps a category's thinking to each candidate model at launch: the target when the model supports it, else the nearest supported level above it, else the highest one below. So `unlimited` runs a model that tops out at `xhigh` at `xhigh`, and a model without reasoning runs at `off`. Work out that effective level for every model from the levels the brief lists.
+**(b) Apply it.** Build the working table from the current choices. The budget changes thinking only, never models: `large`, `medium` and `small` set every category's thinking to `xhigh`, `high` or `medium`. Use the levels in the brief to show what the host will run for each candidate: the target if supported, otherwise the nearest supported level above it, otherwise the highest one below. A non-reasoning model runs at `off`. If the effective level is `max`, offer a lower target or another model. Check every fallback before proposing the write.
 
-**(c) Show the categories and confirm.** Show every category with its models in order, each with its effective thinking, and the upstream roles it drives from the table below. Mark a category with no authenticated model as needing a choice, and list each model step 2 dropped. Ask whether to accept as-is or change specific categories, offering the authenticated models and the thinking levels. A category's list is ordered candidates: the first launches, and later ones are fallbacks when a launch fails. It is not a panel, and its length sets no fan-out count. Every category saved now stays in the proposal, changed or not. Removing one is an explicit user choice: do it only when the user asks to remove that category, and tell them the host's dialog will show it as removed. A saved category whose models step 2 dropped needs a new model or that explicit choice. Favor capability for `coding`, `review` and `architecture`, and efficiency for `recon` and `qa`.
+**(c) Show the categories and confirm.** Show every category with its models in order, each with its effective thinking, and the seats it serves from the table below. Mark a category with no authenticated model, or one whose candidate would launch above `xhigh`, as needing a choice, and list each model step 2 dropped. Ask whether to accept as-is or change specific categories, offering the authenticated models and the thinking levels at `xhigh` or below. If the user asks for `max`, say no category runs above `xhigh` and offer `xhigh` instead. A category's list is ordered candidates: the first launches, and later ones are fallbacks when a launch fails. It is not a panel, and its length sets no fan-out count. Every category saved now stays in the proposal, changed or not. Removing one is an explicit user choice: do it only when the user asks to remove that category, and tell them the host's dialog will show it as removed. A saved category whose models step 2 dropped needs a new model or that explicit choice. Favor capability for `coding`, `review` and `architecture`, and efficiency for `recon` and `qa`.
 
-| Upstream role | Category |
+| Seat | Category |
 | --- | --- |
-| feature, refactoring; bug-fix; perf-issue; hillclimb | `coding` |
-| judgment and prose; hardest tasks | `architecture` |
-| how explorer; why investigators | `recon` |
-| how explainer; why synthesizer; reflect judgment, divergent, synthesizer | `architecture` |
+| explorers and investigators | `recon` |
+| code candidates and writers | `coding` |
+| design runners and judgment or prose synthesis (the how explainer, the why synthesizer, and reflect's judgment, divergent and synthesizer lenses) | `architecture` |
+| reviewers and judges | `review` |
+| verifiers and measurements | `qa` |
+| documentation workers | `docs` |
 | swarm workers | `qa` to verify or measure, `recon` to explore, `coding` to write |
-| arena runners, arena cross-judge pool, architect runners, interrogate reviewers, reflect tooling | none: diversity seats get one exact model per family from the live catalog at launch, per `../poteto-mode/references/fan-out.md` section 3 |
-| (no upstream role) | `review` for reviewers and judges, `qa` for verifiers, `docs` for documentation workers |
+| diversity seats (arena and architect runners, interrogate adversaries, a cross-judge, the show-me-your-work trail reviewer, and reflect's tooling lens) | none: each gets one exact model per family from the live catalog at launch, per `../poteto-mode/references/fan-out.md` section 3 |
 
 ### 4. Validate
 
-Every model written must be in the brief's authenticated list, every category written needs at least one model, and every thinking level is one of `off`, `minimal`, `low`, `medium`, `high`, `xhigh` or `max`. If a chosen model is not available, stop and ask again.
+Every model written must be in the brief's authenticated list, every category written needs at least one model, and every thinking level is one of `off`, `minimal`, `low`, `medium`, `high` or `xhigh`; nothing above `xhigh` is written. If a chosen model is not available, or a category's candidate would launch above `xhigh`, stop and ask again for a different model or budget.
 
 ### 5. Write the preferences
 

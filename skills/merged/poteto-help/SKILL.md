@@ -14,7 +14,7 @@ This file maps questions to the skills and files that hold the answers. Those fi
 
 ## What this release ships
 
-This release ships 80 skills and all 23 poteto-mode playbooks: pstack's skills in the tables below, and the skills of Matt Pocock's idea-to-ship flow, mapped in `references/flows.md` (see **Matt Pocock's flows** below). Some workflows are scoped down for Pi. Their rows and phrases below give each limit in one line, and the hub (`../../pstack/poteto-mode/SKILL.md`) and the playbook or skill state it in full. Say the limit when it changes the answer.
+This release ships 81 skills and all 23 poteto-mode playbooks: pstack's skills in the tables below, and the skills of Matt Pocock's idea-to-ship flow, mapped in `references/flows.md` (see **Matt Pocock's flows** below). Some workflows are scoped down for Pi. Their rows and phrases below give each limit in one line, and the hub (`../../pstack/poteto-mode/SKILL.md`) and the playbook or skill state it in full. Say the limit when it changes the answer.
 
 Pstack ships no named roles. Every delegate it launches is a bare pi-herdr-agents subagent that gets a reference prompt as its `systemPrompt`. `/skill:no-comments` launches its comment reviewer this way. A user who wants a named role installs a role pack and asks for that role by name.
 
@@ -49,7 +49,7 @@ You cannot tell whether those categories are unset on your own. No host tool rea
 ## Get set up
 
 1. Install pi-herdr-agents and pi-herdr-pstack through Pi. pi-herdr-agents is the execution host and an explicit prerequisite: pstack declares it as a peer, and a peer declaration does not activate an extension. Install pstack where pi-herdr-agents children load packages too, normally the same user settings. Both packages are experimental, and the README has the current install steps.
-2. Run `/setup-pstack`, optionally with a budget or a request, for example `/setup-pstack large` or `/setup-pstack use <provider>/<model-id> for review`. It asks for a budget (unlimited, large, medium or small, which set every category's thinking to max, xhigh, high or medium, clamped to what each model supports), shows every task category with its models and thinking and the upstream roles it drives, and lets the user change any of them. pi-herdr-agents then shows the exact change and writes it only after the user approves. Reload Pi after a saved change. Setup ends by offering once each to generate a verification skill and a formal verification skill when the project has none.
+2. Run `/setup-pstack`, optionally with a budget or a request, for example `/setup-pstack large` or `/setup-pstack use <provider>/<model-id> for review`. It asks for a budget (large, medium or small, targeting xhigh, high or medium), shows every task category with its models, effective thinking and Pi tasks, and lets the user change any of them. pi-herdr-agents then shows the exact change and writes it only after the user approves. Reload Pi after a saved change. Setup ends by offering once each to generate a verification skill and a formal verification skill when the project has none.
 3. Start a real task with `/poteto-mode <task>`, stating a goal and a check that can pass or fail.
 
 Installing adds two commands, `/poteto-mode` and `/setup-pstack`. Most skills are explicit-only: one loads when the user types `/skill:<name>`, or when poteto-mode or another skill reads it for a step. These can also load from the user's words: `setup-pstack`, and from Matt Pocock's skills `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `pr`, `prototype`, `research`, `wizard` and `writing-for-agents`. Offer to word their first prompt with them, per `references/prompting.md`.
@@ -87,6 +87,7 @@ The default answer is `/poteto-mode`, which reads most of the others when its st
 | Catch up on their own recent work on a topic | `/skill:recall` |
 | Check that the agent understood their goal and the problem before it starts | `/skill:in-your-own-words` |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | `/skill:sharpen` |
+| Learn the expert words for what they are building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | `/skill:reframe` |
 | Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | `/skill:ketchup` |
 | Know what a small diff could break outside itself | `/skill:blast-radius` |
 | Settle types and module shape before code that crosses a function boundary | `/skill:architect` |
@@ -108,7 +109,7 @@ The default answer is `/poteto-mode`, which reads most of the others when its st
 | Bring a verification skill and its feature map back in line with the app | `/skill:maintain-verification-skill` |
 | Formally verify a race, invariant, or other property that tests rarely reach | `/skill:create-formal-verification-skill` |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | `/skill:maintain-formal-verification-skill` |
-| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | `/skill:statechart` (optional; uses pack `tla-ts`, no Java) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with shortest rule-break paths or unproven gaps | `/skill:statechart` (optional; TLA+ uses pack `tla-ts` with no Java, Lean uses a preinstalled toolchain) |
 | Vet a performance number before reporting or acting on it | `/skill:benchmark-checklist` |
 | Run a large or cross-cutting change, or one to review after stepping away | `/skill:figure-it-out` |
 | Keep a decision log during a run, and review it afterward | `/skill:show-me-your-work` |
@@ -137,7 +138,7 @@ Close calls:
 
 Not in pstack:
 
-- pstack has no orchestrate skill. Orchestrate is a poteto-mode playbook. pi-herdr-agents ships its own orchestrate skill for bounded reviews, which is unrelated. Any other orchestrate skill in the command list comes from another package.
+- pstack has no orchestrate skill. This Pi pack retains Orchestrate as a poteto-mode playbook after Cursor removed it. pi-herdr-agents ships its own orchestrate skill for bounded reviews, which is unrelated. Any other orchestrate skill in the command list comes from another package.
 - pstack keeps no model configuration, rule file or alias of its own. Models come from pi-herdr-agents.
 - `/skill:recall` rebuilds context across recent chats. `/skill:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 

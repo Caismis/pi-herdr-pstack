@@ -36,7 +36,7 @@ sibling path such as `../agents/comment-sicko.md` is relative to it.
 under `skills/` must map to exactly one record. The `cursor` record maps
 `skills/pstack/` to cursor/plugins at `root` `pstack`, and records the scope and
 the status and SHA-256 of every file under `pstack/agents` and `pstack/docs` at
-the cursor pin `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`. The checks below run
+the cursor pin `398a4386fc824cb5e5aa538b156fccc93c73857a`. The checks below run
 once per record, with that upstream's checkout in `PSTACK_<UPSTREAM>_SOURCE`.
 To move skills between folders, run `node scripts/move-skills.mjs <folder>
 <skill>...`: it moves them with `git mv` and rewrites the `../` links between
@@ -550,7 +550,7 @@ upstream pstack, recorded separately from the Wave 1 role fixture in
 | Key | Repository | Commit | Root |
 | --- | --- | --- | --- |
 | mimir | https://github.com/casualjim/pi-mimir | `f07dd981f62c9c994a5d043ede67d6c63c721454` | `packages/pi-pstack/skills` |
-| cursor | https://github.com/cursor/plugins | `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` | `pstack/skills` |
+| cursor | https://github.com/cursor/plugins | `398a4386fc824cb5e5aa538b156fccc93c73857a` | `pstack/skills` |
 
 | Destination | Primary source | Status |
 | --- | --- | --- |
@@ -559,23 +559,28 @@ upstream pstack, recorded separately from the Wave 1 role fixture in
 | `skills/pstack/poteto-mode/references/bugbot-triage.md` | mimir file of the same name | adapted |
 | `skills/pstack/poteto-mode/references/delegation.md` | derived from both hubs' Subagents sections | new |
 | `skills/pstack/poteto-mode/references/authorization.md` | derived from both hubs' Autonomy sections | new |
-| `skills/pstack/setup-pstack/SKILL.md` | Cursor `setup-pstack/SKILL.md` | adapted; rewritten under #35 to follow upstream's steps (below) |
+| `skills/pstack/setup-pstack/SKILL.md` | Cursor `setup-pstack/SKILL.md` | adapted; rewritten under #35 and resynced at the `398a438` pin (below) |
 
 `setup-pstack` was rewritten under #35 to follow the Cursor skill's eight
 steps and wording where Pi allows: detect models, load current state, budget,
 map and confirm, validate, write, confirm, and offer once each the
 verification and formal verification skills. What changed from upstream: it
 writes pi-herdr-agents' `models.tasks` and `models.tasksThinking` instead of
-a Cursor rule file; the budget ladder sets every category's thinking (`max`,
-`xhigh`, `high`, `medium`), which the host clamps per candidate instead of
-Cursor's per-slug effort tokens; upstream's roles are mapped onto the six
-task categories in a table, with panel roles left as diversity seats; there
-are no `auto`-style aliases or skill defaults; the question is asked in chat;
+a Cursor rule file; the three budget targets set every category's thinking
+(`xhigh`, `high`, `medium`) and no category runs above `xhigh`, which the
+host clamps per candidate instead of Cursor's per-slug effort tokens; a
+saved `max` from the retired four-budget setup becomes `xhigh`; Pi's seats
+are mapped onto the six task categories in a table, with ordinary seats
+using a category, swarm workers split by work, and diversity seats picked
+at launch, and the Cursor role labels are not carried; there are
+no `auto`-style aliases or skill defaults; the question is asked in chat;
 and the write is one `subagents_write_task_models` call approved in the
 host's dialog. The earlier report-first skill, change and init flows,
 `pstack_apply_task_models`, the writer gate and `pi-extension/pstack/config.ts`
 were deleted; `setup.ts` now only activates the host writer and briefs the
-skill. The fixture records the details.
+skill. The cursor-pin sync to `398a438` ports upstream's three-budget cap,
+the old `unlimited` migration and validation at `xhigh` or below. The
+fixture records the details.
 
 The fixture records, for every shipped file, its SHA-256, each source path and
 blob hash at the pinned commit, and what changed. The adaptations share four
@@ -760,8 +765,7 @@ Judgment and prose synthesis (the how explainer, the why synthesizer, and
 reflect's judgment, divergent and synthesizer lenses) uses `task:architecture`
 with thinking at high or above. Reflect's tooling lens is a diversity seat.
 The hardest implementation changes go to that category or to the strongest
-exact catalog model with `thinking: xhigh`. The cursor pin is
-`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`. The host describes `architecture`
+exact catalog model with `thinking: xhigh`. The host describes `architecture`
 as planning and diagnosis, and its tier guidance puts that work in the
 frontier tier. `/setup-pstack` reports an unset `architecture` category;
 `qa` stays off that list. A flow that will need an architecture seat checks
@@ -775,13 +779,8 @@ relabeled context-isolated.
 ## Excluded: upstream user guide
 
 cursor/plugins ships a user guide under `pstack/docs/guide/`: a `README.md`
-index, ten chapters (`01-setup.md` through `10-recipes-and-pitfalls.md`, about
-1,100 lines in all at the previous pin
-`2cbf58508f40de470d7490b55c51d71241928fa2`, at
-`d0ef80d86795816da932a153458c5dbe192d294e`, at
-`f713f14203cd6420cec13cd7c55c32d598dbab68`, at
-`190d28736eff128ec94f502a22c7fe0c4b56cd37`, and at the current pin
-`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`) and six `images/*.jpg`. It walks a user from setup and prompting
+index, ten chapters (`01-setup.md` through `10-recipes-and-pitfalls.md`)
+and six `images/*.jpg` at `398a438`. It walks a user from setup and prompting
 through design, verification, overnight runs and customization. It sits outside
 the pinned `pstack/skills` root and is deliberately not ported, adapted or
 packed.
@@ -800,8 +799,7 @@ shipped file links a guide page.
 
 Origin is dropped. `playbooks/opening-a-pr.md` uses `gh` for every PR
 operation, like Babysit, Shipping and the autopilots. The mimir and Cursor
-sources still offer Origin; the cursor pin is
-`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`. The content test bans capitalized
+sources offer Origin. The content test bans capitalized
 `Origin` in shipped skills, except make-bot-ui's backticked HTTP header field,
 and the lowercase forge CLI forms; the git remote named `origin` is
 unaffected.

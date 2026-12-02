@@ -9,7 +9,7 @@
 		},
 		"cursor": {
 			"repository": "https://github.com/cursor/plugins",
-			"commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+			"commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
 			"root": "pstack/skills"
 		}
 	},
@@ -52,12 +52,6 @@
 					"path": "architect/references/runner-prompt.md",
 					"sha256": "983bf2820cc14ed8ecab6e448e1033e5cfe6031967d0a9287b48c7fa9c33d925",
 					"use": "primary"
-				},
-				{
-					"source": "cursor",
-					"path": "architect/references/runner-prompt.md",
-					"sha256": "21dd5314aab778c5007228027a4591d97693fbec6ab86524037772b63f40948e",
-					"use": "context"
 				}
 			],
 			"explanation": "The relative rationale-template link became the backticked skill-relative references/rationale-template.md; six short principle names became full names (edit class 1). The upstream `// TODO` pseudocode marker, once lowered to pass the placeholder ban, was restored at reconcile, when the content test exempted inline code. Per fan-out section 5, the 'git worktree when available, otherwise a per-runner subdirectory' fallback became a required managed worktree from committed HEAD, with the launch reported blocked if the host cannot create one. Pin move to cursor/plugins ccb5507: 'You are one of several runners' became 'You are one of the parallel runners', matching the Cursor wording. Hardcoded Cursor model defaults were not copied."
@@ -244,7 +238,7 @@
 				{
 					"source": "cursor",
 					"path": "swarm/SKILL.md",
-					"sha256": "411f9d1a29a8a6f59b7bfcd4726330ddb62c4c1298ebf53d5773d82703701038",
+					"sha256": "8558089df5320e4ddf61126ca3d638404341584c8307dd6d20f8984e5ae3bbd1",
 					"use": "context"
 				}
 			],

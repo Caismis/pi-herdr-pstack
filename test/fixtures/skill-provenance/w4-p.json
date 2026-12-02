@@ -9,7 +9,7 @@
 		},
 		"cursor": {
 			"repository": "https://github.com/cursor/plugins",
-			"commit": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+			"commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
 			"root": "pstack/skills"
 		}
 	},
@@ -48,7 +48,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/autopilot-full.md",
-					"sha256": "2da35982565c6cf1dbe25f7a05ccae28f7729389aefc6dbb3e010eb883abdd19",
+					"sha256": "2a8856b7e11590f6faba87c11520e0a20f46c78dbfdaac5eceab48ea308bf787",
 					"use": "context"
 				}
 			],
@@ -68,7 +68,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/autopilot-stack.md",
-					"sha256": "34de4bb101dd56524d8067c73bba5988ead6f93d3ab8f96ac13a6adcb43696cb",
+					"sha256": "3dc6961df12a74a917571c21de482b42939b728cb4879d1852c51fd9fbabd152",
 					"use": "context"
 				}
 			],
@@ -89,7 +89,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/babysit.md",
-					"sha256": "d546a937ed800abe1d29aae8a689fb57212280fdde62fae1fc1dc7f2efd9d904",
+					"sha256": "06fed1fa997c8899d7365fb0f21c0177084fcb8d0561841d2eca753660f63a85",
 					"use": "context"
 				}
 			],
@@ -109,7 +109,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/eval.md",
-					"sha256": "a93d449a908236afa6645179651844094b1547dbab4e484cffcdda630e4b90bf",
+					"sha256": "369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68",
 					"use": "context"
 				}
 			],
@@ -129,7 +129,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/hillclimb.md",
-					"sha256": "efa062bb4a02638fd3af64299eb398e6e4c5edc55d0a7c2bf42a0182b5cba959",
+					"sha256": "a1d71e026d648991646533539939641f33508d5a02340f5041482ddd58116216",
 					"use": "context"
 				}
 			],
@@ -149,7 +149,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/multi-phase-plan.md",
-					"sha256": "e0da1ca5fc8c9213314126ec87a08d98219c451fc797fa02aaec20896757d46a",
+					"sha256": "98e0ed1acc5410fd23ed52cc399346c7c3f83f9f6f7068f8cc52d95ff84ab653",
 					"use": "context"
 				}
 			],
@@ -165,12 +165,6 @@
 					"path": "poteto-mode/playbooks/orchestrate.md",
 					"sha256": "82286fede5100d9e7f46a9b06f732399fcbde339fd3098247c56d423c082c2f1",
 					"use": "primary"
-				},
-				{
-					"source": "cursor",
-					"path": "poteto-mode/playbooks/orchestrate.md",
-					"sha256": "dfd7e53e7ef844ae11394672b2f8e22ced47b977ff6e947fef837953cc95bb86",
-					"use": "context"
 				}
 			],
 			"explanation": "Adapted and scoped down from the pinned pi-mimir playbook (D2). A Scope paragraph tells the operator it is a depth-1, single-session coordinator and not an unattended runner: no sub-coordinators or nesting, woken only by deliveries, advisories or the operator, a hand-kept file store under show-me-your-work's append-only rules, the frontier from gh PR bases with Graphite never required and no remote workers, a session end as a pause resumed through session-pickup, and grants for every external action. Removed: the orch CLI and its lock, the agent's store, sub-coordinator roles and briefs, the depth-3 nesting claim, the cannot-be-resumed claim, the restart-kills-local-agents claim, cloud restacks, gt frontier and stacker commands, the loop-skill heartbeat and the recall tool. The store becomes .orchestrate/<slug>/ under .git/info/exclude with append-only units.tsv, frontier.tsv, ledger.tsv and inbox.tsv plus log.sh for the trail; stacker, babysitter and retro are roles run as fresh children; liveness uses side effects, worktree_list and one subagent_cancel plus one replacement. figure-it-out and arena are marked planned W4 with an interim rule for arena. W4 reconcile: the figure-it-out and arena planned W4 markers and the arena interim rule are retired. Wave 4 fix round: the advisory cancellation rule exempts a watcher child inside its declared wait bound. Pin move to bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7: ported tip deltas (Pi-adapted)."
@@ -189,7 +183,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/shipping.md",
-					"sha256": "bf56339bdf7e0223bcff5abf4e8599e3f5b547b3fcc3b4ce9475e6e7dda14a9f",
+					"sha256": "486a6211859eeacfc9a85c7a9d2632b7dddecad189a6b2551212ef274ef1d85c",
 					"use": "context"
 				}
 			],
@@ -229,7 +223,7 @@
 				{
 					"source": "cursor",
 					"path": "poteto-mode/playbooks/worktree-cleanup.md",
-					"sha256": "be04ae0afe19d4a4da5bcc4e94455f68dbebd1cda6eb0f456ca0d358ecf76c00",
+					"sha256": "2d4d3dcc9e4ddff4770c5f2a254c7915e6bbed968861cfa0c3c45bd04f99b3a5",
 					"use": "context"
 				}
 			],
@@ -245,12 +239,6 @@
 					"path": "poteto-mode/scripts/check-plan.mjs",
 					"sha256": "4f9432d9989880b6afc2bdda503d5b12a9d07d357ecf31936b7ab5e83bc80523",
 					"use": "primary"
-				},
-				{
-					"source": "cursor",
-					"path": "poteto-mode/scripts/check-plan.mjs",
-					"sha256": "e3d4e9ca638c6fb4a2b52c434c17c7af30da4fdd44605ccfe9906f82fe37b555",
-					"use": "context"
 				}
 			],
 			"explanation": "Adapted from the pinned pi-mimir script together with playbooks/multi-phase-plan.md (contract W4-P). Three lines change: the required Program checklist H3 'Spawn owners' becomes 'Launch owner rounds', the required program markers 'git show origin/main:' and the hourly loop marker become 'Re-read them at every audit' and 'at every child delivery' (status message stays), and the live-lanes error names a verifier model. Node with no dependencies, git mode 100644 kept; test/scripts.test.ts checks that the playbook skeleton passes and mutated skeletons fail. G2: PROGRAM_MARKERS also require the skeleton phrases for the fix-round merge base, git merge-tree, the code-ready head SHA, each later push that changes the patch, two or more audit lanes, the receipt audit, and a defect filed as a note is a finding. The check is still a substring of the Program checklist body, the same way the agnostic audit markers are checked. /loop and git show origin/main stay out. A separate scan rejects the phrase 'patch-id unchanged' anywhere in a plan and points at the patch-id rule in playbooks/shipping.md. PROGRAM_MARKERS stay a presence check. Port-review follow-up: the scan is a case-insensitive pattern that also rejects near-misses ('patch id unchanged', 'patch-id is unchanged', 'remains' or 'stays unchanged'), the shape of autopilot-full's old step 5 sentence, and names the matched text in the error. Pin move to cursor/plugins f713f14: fence tracking now pairs CommonMark opening and closing fences by character and length so nested fences are not treated as prose. PROGRAM_MARKERS, the unchanged-patch-id scan, and git mode 100644 stay as this pack's adaptations; upstream's /loop 1h and git show origin/main: markers were not restored. Pin move to bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7: ported tip deltas (Pi-adapted)."
