@@ -765,8 +765,7 @@ Judgment and prose synthesis (the how explainer, the why synthesizer, and
 reflect's judgment, divergent and synthesizer lenses) uses `task:architecture`
 with thinking at high or above. Reflect's tooling lens is a diversity seat.
 The hardest implementation changes go to that category or to the strongest
-exact catalog model with `thinking: xhigh`. The cursor pin is
-`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`. The host describes `architecture`
+exact catalog model with `thinking: xhigh`. The host describes `architecture`
 as planning and diagnosis, and its tier guidance puts that work in the
 frontier tier. `/setup-pstack` reports an unset `architecture` category;
 `qa` stays off that list. A flow that will need an architecture seat checks
@@ -780,13 +779,8 @@ relabeled context-isolated.
 ## Excluded: upstream user guide
 
 cursor/plugins ships a user guide under `pstack/docs/guide/`: a `README.md`
-index, ten chapters (`01-setup.md` through `10-recipes-and-pitfalls.md`, about
-1,100 lines in all at the previous pin
-`2cbf58508f40de470d7490b55c51d71241928fa2`, at
-`d0ef80d86795816da932a153458c5dbe192d294e`, at
-`f713f14203cd6420cec13cd7c55c32d598dbab68`, at
-`190d28736eff128ec94f502a22c7fe0c4b56cd37`, and at the current pin
-`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`) and six `images/*.jpg`. It walks a user from setup and prompting
+index, ten chapters (`01-setup.md` through `10-recipes-and-pitfalls.md`)
+and six `images/*.jpg` at `398a438`. It walks a user from setup and prompting
 through design, verification, overnight runs and customization. It sits outside
 the pinned `pstack/skills` root and is deliberately not ported, adapted or
 packed.
@@ -805,8 +799,7 @@ shipped file links a guide page.
 
 Origin is dropped. `playbooks/opening-a-pr.md` uses `gh` for every PR
 operation, like Babysit, Shipping and the autopilots. The mimir and Cursor
-sources still offer Origin; the cursor pin is
-`bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`. The content test bans capitalized
+sources offer Origin. The content test bans capitalized
 `Origin` in shipped skills, except make-bot-ui's backticked HTTP header field,
 and the lowercase forge CLI forms; the git remote named `origin` is
 unaffected.
