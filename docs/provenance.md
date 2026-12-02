@@ -559,23 +559,28 @@ upstream pstack, recorded separately from the Wave 1 role fixture in
 | `skills/pstack/poteto-mode/references/bugbot-triage.md` | mimir file of the same name | adapted |
 | `skills/pstack/poteto-mode/references/delegation.md` | derived from both hubs' Subagents sections | new |
 | `skills/pstack/poteto-mode/references/authorization.md` | derived from both hubs' Autonomy sections | new |
-| `skills/pstack/setup-pstack/SKILL.md` | Cursor `setup-pstack/SKILL.md` | adapted; rewritten under #35 to follow upstream's steps (below) |
+| `skills/pstack/setup-pstack/SKILL.md` | Cursor `setup-pstack/SKILL.md` | adapted; rewritten under #35 and resynced at the `398a438` pin (below) |
 
 `setup-pstack` was rewritten under #35 to follow the Cursor skill's eight
 steps and wording where Pi allows: detect models, load current state, budget,
 map and confirm, validate, write, confirm, and offer once each the
 verification and formal verification skills. What changed from upstream: it
 writes pi-herdr-agents' `models.tasks` and `models.tasksThinking` instead of
-a Cursor rule file; the budget ladder sets every category's thinking (`max`,
-`xhigh`, `high`, `medium`), which the host clamps per candidate instead of
-Cursor's per-slug effort tokens; upstream's roles are mapped onto the six
-task categories in a table, with panel roles left as diversity seats; there
-are no `auto`-style aliases or skill defaults; the question is asked in chat;
+a Cursor rule file; the three budget targets set every category's thinking
+(`xhigh`, `high`, `medium`) and no category runs above `xhigh`, which the
+host clamps per candidate instead of Cursor's per-slug effort tokens; a
+saved `max` from the retired four-budget setup becomes `xhigh`; Pi's seats
+are mapped onto the six task categories in a table, with ordinary seats
+using a category, swarm workers split by work, and diversity seats picked
+at launch, and the Cursor role labels are not carried; there are
+no `auto`-style aliases or skill defaults; the question is asked in chat;
 and the write is one `subagents_write_task_models` call approved in the
 host's dialog. The earlier report-first skill, change and init flows,
 `pstack_apply_task_models`, the writer gate and `pi-extension/pstack/config.ts`
 were deleted; `setup.ts` now only activates the host writer and briefs the
-skill. The fixture records the details.
+skill. The cursor-pin sync to `398a438` ports upstream's three-budget cap,
+the old `unlimited` migration and validation at `xhigh` or below. The
+fixture records the details.
 
 The fixture records, for every shipped file, its SHA-256, each source path and
 blob hash at the pinned commit, and what changed. The adaptations share four

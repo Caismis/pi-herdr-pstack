@@ -628,6 +628,22 @@ describe("skills that read the setup brief", () => {
 		);
 	});
 
+	it("offers only the supported setup budgets in the installed skill", () => {
+		const setup = readFileSync(
+			`${PACK_ROOT}/skills/pstack/setup-pstack/SKILL.md`,
+			"utf8",
+		);
+		const choices = Array.from(
+			setup.matchAll(/^- `([^`]+) reasoning`$/gm),
+			(match) => match[1],
+		);
+		assert.deepEqual(choices, [
+			"large — xhigh",
+			"medium — high",
+			"small — medium",
+		]);
+	});
+
 	// The host writer replaces the whole task map, so a category the proposal
 	// omits is deleted (after approval). Content contract, not behavior proof.
 	it("keeps every saved category in the proposal unless the user explicitly removes it", () => {

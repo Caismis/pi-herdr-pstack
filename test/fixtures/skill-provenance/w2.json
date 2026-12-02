@@ -16,7 +16,7 @@
 	"files": [
 		{
 			"path": "skills/pstack/poteto-mode/SKILL.md",
-			"sha256": "41b34bfc29f03c0538a59e99ea2459f652e32aa3c11c2adc3c50279469327f26",
+			"sha256": "d99db42039148d6a59cf650c7ef9a98f2ee39f9e46099681da161d867bf3ae3c",
 			"status": "adapted",
 			"sources": [
 				{
@@ -369,7 +369,7 @@
 		},
 		{
 			"path": "skills/pstack/poteto-mode/worker.md",
-			"sha256": "57ceed89dc7f47297cfaf26a564ddf0e48d8eabf60134b381d334461f575f201",
+			"sha256": "9871fd67eaf0a5283d863bdd9c3826af80940d1d8f7394b45fd70d0746695710",
 			"status": "adapted",
 			"sources": [
 				{
@@ -379,11 +379,11 @@
 					"use": "primary"
 				}
 			],
-			"explanation": "Copied from the Cursor worker rules at the sync pin. Pi authorization boundaries are explicit: a pull request is opened only when the brief authorizes one, and otherwise pushes and pull requests stay unauthorized."
+			"explanation": "Adapted from the Cursor worker rules at the sync pin. Pi workers are leaves and take permission questions to the coordinator. Each external or irreversible action requires its own authorization."
 		},
 		{
 			"path": "skills/pstack/setup-pstack/SKILL.md",
-			"sha256": "bd34079bf447bab23f0e145626058a508b26100bbd756637155b1414549292e4",
+			"sha256": "6699baeff0280f6a8a7e3bac4ddf51888692c1b53734c16e91d71dd1bc31b853",
 			"status": "adapted",
 			"sources": [
 				{
@@ -393,7 +393,7 @@
 					"use": "primary"
 				}
 			],
-			"explanation": "#35 rewrite, adapted from the Cursor skill and now following its eight steps and wording where Pi allows: detect models, load current state, budget/map/confirm, validate, write, confirm, and offer once each the verification and formal verification skills (on yes it reads and follows the create skill, as Cursor invokes it). Pi changes: the target is pi-herdr-agents' shared task preferences (models.tasks and models.tasksThinking, ADR-0001), not a Cursor rule file; detection and current state come from the brief /setup-pstack appends (authenticated exact models with supported thinking levels, the saved models and thinking per category, the config revision and tasksMeta); the budget ladder (unlimited max, large xhigh, medium high, small medium) sets every category's thinking and the host clamps it per candidate at launch, replacing Cursor's per-slug effort tokens and same-family fallback; Cursor's roles are mapped onto the six categories in a table, with panel roles and reflect tooling kept as diversity seats picked at launch; no aliases (inherit-parent, auto) and no skill defaults; AskQuestion becomes a numbered question in chat; the write is one subagents_write_task_models call whose approval dialog belongs to the host (ADR-0002), with its refusal and stale-revision outcomes; /skill: forms replace Cursor slash commands. Replaces the report-first W2-era skill, the change and init flows, pstack_apply_task_models and the writer gate, all deleted."
+			"explanation": "#35 rewrite, adapted from the Cursor skill and now following its eight steps and wording where Pi allows: detect models, load current state, budget/map/confirm, validate, write, confirm, and offer once each the verification and formal verification skills (on yes it reads and follows the create skill, as Cursor invokes it). Pi changes: the target is pi-herdr-agents' shared task preferences (models.tasks and models.tasksThinking, ADR-0001), not a Cursor rule file; detection and current state come from the brief /setup-pstack appends (authenticated exact models with supported thinking levels, the saved models and thinking per category, the config revision and tasksMeta); the budget ladder (large xhigh, medium high, small medium) sets every category's thinking under an xhigh cap, a saved max from the retired unlimited budget becomes xhigh, and the host clamps it per candidate at launch, replacing Cursor's per-slug effort tokens and same-family fallback; Pi's seats are mapped onto the six categories in a table, with ordinary seats using a category, swarm workers split by work and diversity seats picked at launch, and the Cursor role labels (hardest tasks, feature/refactoring playbook labels, arena cross-judge pool, interrogate reviewers, reflect tooling) replaced by Pi seat names; no aliases (inherit-parent, auto) and no skill defaults; AskQuestion becomes a numbered question in chat; the write is one subagents_write_task_models call whose approval dialog belongs to the host (ADR-0002), with its refusal and stale-revision outcomes; /skill: forms replace Cursor slash commands. Replaces the report-first W2-era skill, the change and init flows, pstack_apply_task_models and the writer gate, all deleted. Pin move to cursor/plugins 398a438: ports upstream's three-budget cap at xhigh and validation at xhigh or below; a model whose nearest supported level at or above the target is max is marked as needing a choice instead of launching above the cap."
 		}
 	],
 	"planned": [],

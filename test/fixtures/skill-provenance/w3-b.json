@@ -112,7 +112,7 @@
 					"use": "context"
 				}
 			],
-			"explanation": "Byte-identical copy of the pinned pi-mimir file, which also equals the Cursor file. Stable rule numbers with gaps are upstream ids that other skills cite, so they stay as written."
+			"explanation": "Copied from frozen pi-mimir. Cursor shortened its list at 2f87c85; Pi retains the longer list and rule numbers cited by its writing skills and playbooks."
 		},
 		{
 			"path": "skills/pstack/in-your-own-words/SKILL.md",

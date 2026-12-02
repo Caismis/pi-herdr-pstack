@@ -10,6 +10,23 @@ at `pstack/skills` with pi-mimir still frozen at
 requires a preinstalled Lean `v4.34.1` toolchain; TLA+ still uses the pack
 `tla-ts` dependency and no Java.
 
+### What changed from `bf0c7cd` to `398a438`
+
+The pin identifies the Cursor source we reviewed, not a byte-for-byte mirror. The [upstream diff](https://github.com/cursor/plugins/compare/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7...398a4386fc824cb5e5aa538b156fccc93c73857a) includes these decisions. Paths below are relative to `pstack/skills` upstream.
+
+| Cursor change | What Pi ships and why |
+| --- | --- |
+| `reframe`, `statechart`, `poteto-help` | Port the new skill, Lean charts and the Windows/CRLF changes. Merge both user-facing routes into `poteto-help`; its Matt Pocock flow map (`references/flows.md`) needs no change. Upstream statechart tests, corpora and package tooling are not runtime dependencies. |
+| `setup-pstack`, `poteto-mode/worker.md` | Port the three setup budgets and the worker kickoff. Pi uses authenticated host models and an approval dialog, not Cursor's Gemini/Opus model names or rules file. Workers are leaves; they cannot acquire permission from a kickoff rule. |
+| `architect`, `arena`, `reflect` | Keep Pi's design runners, independent judge and redacted-transcript reviewers. Their live callers still need all three files removed from `architect/references` and all four removed from `reflect/references`. Those files now cite pi-mimir, not a file at the new Cursor pin. |
+| `poteto-mode`, `multi-phase-plan` | Keep the depth-one coordinator and checked plan format. The 23 **Pi** playbooks therefore still include `orchestrate.md`; `multi-phase-plan.md` still calls `scripts/check-plan.mjs`. Neither file exists in current Cursor pstack. The removed upstream checker test and changed scripts package are not distributed; Pi tests its own checker. |
+| `autonomous-run`, `autopilot-full`, `autopilot-stack`, `babysit`, `opening-a-pr`, `shipping`, `worktree-cleanup` | Keep the Pi instructions for child delivery, worktree ownership, `gh` and per-action permission. The shorter Cursor instructions use cloud workers, Cursor tooling or different merge rules. |
+| `bug-fix`, `eval`, `feature`, `hillclimb`, `perf-issue`, `refactoring`, `runtime-forensics`, `session-pickup`, `trace-forensics` | Keep the host task categories and the local evidence and session boundaries instead of Cursor's subagent routing. |
+| `automate-me`, `figure-it-out`, `no-comments`, `recall`, `show-me-your-work`, `swarm` | Keep bare Pi delegates, host reasoning preferences, per-project history and independent review rather than Cursor roles and slugs. |
+| `benchmark-checklist`, `technical-writing`, `unslop`, 14 shortened `principle-*` leaves | Keep Pi's examples, numbered rules and links used by its playbooks. Cursor's shorter bodies are context, not replacement primary sources. |
+
+Cursor's plugin manifests, README, named role and user/harness guides remain outside the Pi distribution. No Matt Pocock files or pi-mimir pins changed in this sync.
+
 ## Host baseline
 
 The compatibility baseline is the published **pi-herdr-agents `3.10.0`**

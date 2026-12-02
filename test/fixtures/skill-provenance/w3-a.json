@@ -190,7 +190,7 @@
 					"use": "context"
 				}
 			],
-			"explanation": "Pin move to cursor/plugins f713f14: restated as fix the fault, not where it surfaced; a guard is a fix only when the state it handles is legitimate; propose a cheap always-on signal after a deep dig. Destination equals the Cursor blob. Primary remains the unchanged mimir copy."
+			"explanation": "Pin move to cursor/plugins f713f14: restated as fix the fault, not where it surfaced; a guard is a fix only when the state it handles is legitimate; propose a cheap always-on signal after a deep dig. Destination matches the historical f713f14 blob, not the shorter Cursor text at 398a438. Primary remains the unchanged mimir copy."
 		},
 		{
 			"path": "skills/pstack/principle-foundational-thinking/SKILL.md",
@@ -252,7 +252,7 @@
 					"use": "context"
 				}
 			],
-			"explanation": "Pin move to cursor/plugins f713f14: derive each step from existing state, judge leftover artifacts as stale by evidence that survives a crash, and converge from where the previous run stopped. Destination equals the Cursor blob. Primary remains the unchanged mimir copy."
+			"explanation": "Pin move to cursor/plugins f713f14: derive each step from existing state, judge leftover artifacts as stale by evidence that survives a crash, and converge from where the previous run stopped. Destination matches the historical f713f14 blob, not the shorter Cursor text at 398a438. Primary remains the unchanged mimir copy."
 		},
 		{
 			"path": "skills/pstack/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
@@ -412,7 +412,7 @@
 					"use": "context"
 				}
 			],
-			"explanation": "Pin move to cursor/plugins f713f14: judge each test against two imagined edits (break the behavior / change the internals) instead of the undefined-import heuristic. Destination equals the Cursor blob. Primary remains the unchanged mimir copy."
+			"explanation": "Pin move to cursor/plugins f713f14: judge each test against two imagined edits (break the behavior / change the internals) instead of the undefined-import heuristic. Destination matches the historical f713f14 blob, not the shorter Cursor text at 398a438. Primary remains the unchanged mimir copy."
 		},
 		{
 			"path": "skills/pstack/principle-type-system-discipline/SKILL.md",
