@@ -37,7 +37,7 @@ Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` fil
 - `--view FILE` applies a plain-English view module to `lemmas.mmd` and `proof.mmd`.
 - `--tactics` shows raw Lean tactic lines inside `proof.mmd` boxes.
 - `--config` applies only to TLA+ specs and exits 2 on `.lean` inputs.
-- Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then an already-installed pinned `mise` `http:lean` toolchain for `v4.34.1`. It never installs the toolchain. Every resolved binary must report `v4.34.1`. Any other pin or version exits 2.
+- Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then an already-installed pinned `mise` `http:lean` toolchain for `v4.34.1`. It never installs the toolchain. An unsupported project pin or a `lean --version` other than `v4.34.1` exits 2. Use the `lake` binary from that toolchain; the runner does not compare its version string.
 - Runs on a Lake package call `lake setup-file` in place. `lake setup-file` writes the gitignored `.lake/` folder and may create `lake-manifest.json` when the package has none. Copy the Lake package into a temporary folder first so `.lake/` stays out of your checkout.
 
 ## TLA+ workflow
