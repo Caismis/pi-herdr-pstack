@@ -5,6 +5,7 @@ Swap in the real paths, skills, and done checks. Informal wording works. Paths a
 ## Understand
 
 - `/poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
+- `/skill:reframe <what you're building, in your own words>`
 - `/poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /skill:how to understand <subsystem>. then use /skill:why to find out why it broke recently.`
 - `/skill:recall my work on <topic> from last week, then read <issue>.`
@@ -41,6 +42,7 @@ Each step is its own command, in the order `references/flows.md` gives. These sk
 ## Review and ship
 
 - `/skill:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
+- `/skill:no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
 - `/skill:create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/skill:maintain-formal-verification-skill`.
 - `/skill:swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/poteto-mode open the pr. small ordered commits, evidence in the description.` Opening a PR is an external action. Send this only when you mean it, because the request is the authorization.

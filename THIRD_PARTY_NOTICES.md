@@ -51,9 +51,9 @@ shipped the other 35 skills and the comment-sicko delegate prompt at
   The package directory carries Lauren Tan's MIT notice; the repository root
   carries Ivan Porto Carrero's MIT notice.
 - [cursor/plugins](https://github.com/cursor/plugins) at commit
-  `398a4386fc824cb5e5aa538b156fccc93c73857a`, path `pstack/skills`, under
+  `8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b`, path `pstack/skills`, under
   Lauren Tan's MIT notice. The previous pin was
-  `190d28736eff128ec94f502a22c7fe0c4b56cd37`. `pstack/LICENSE` is unchanged
+  `398a4386fc824cb5e5aa538b156fccc93c73857a`. `pstack/LICENSE` is unchanged
   between those commits
   (`bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e`). See
   [docs/provenance.md](docs/provenance.md).

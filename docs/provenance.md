@@ -36,7 +36,7 @@ sibling path such as `../agents/comment-sicko.md` is relative to it.
 under `skills/` must map to exactly one record. The `cursor` record maps
 `skills/pstack/` to cursor/plugins at `root` `pstack`, and records the scope and
 the status and SHA-256 of every file under `pstack/agents` and `pstack/docs` at
-the cursor pin `398a4386fc824cb5e5aa538b156fccc93c73857a`. The checks below run
+the cursor pin `8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b`. The checks below run
 once per record, with that upstream's checkout in `PSTACK_<UPSTREAM>_SOURCE`.
 To move skills between folders, run `node scripts/move-skills.mjs <folder>
 <skill>...`: it moves them with `git mv` and rewrites the `../` links between
@@ -550,7 +550,7 @@ upstream pstack, recorded separately from the Wave 1 role fixture in
 | Key | Repository | Commit | Root |
 | --- | --- | --- | --- |
 | mimir | https://github.com/casualjim/pi-mimir | `f07dd981f62c9c994a5d043ede67d6c63c721454` | `packages/pi-pstack/skills` |
-| cursor | https://github.com/cursor/plugins | `398a4386fc824cb5e5aa538b156fccc93c73857a` | `pstack/skills` |
+| cursor | https://github.com/cursor/plugins | `8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b` | `pstack/skills` |
 
 | Destination | Primary source | Status |
 | --- | --- | --- |
@@ -713,7 +713,9 @@ ship. Each batch owns its fixtures:
   or installs only on authorization. Cursor's frontmatter name `Make Bot UI`
   became `make-bot-ui`. The two formal-verification skills are adapted from
   Cursor at `190d28736eff128ec94f502a22c7fe0c4b56cd37` (Pi paths, `/skill:`
-  forms, install and PR authorization).
+  forms, install and PR authorization). Later cursor syncs added `reframe`
+  (at `398a438`) and `no-prose` (at `8bfaf67`) as adapted Cursor leaves with
+  `/skill:` invocation.
 - W4-P (`w4-p.json`): `playbooks/{hillclimb,eval,visual-parity,authoring-a-skill,babysit,shipping,autopilot-full,autopilot-stack,multi-phase-plan,orchestrate,worktree-cleanup}.md`
   and `scripts/check-plan.mjs` (mode `100644`), all 12 adapted from mimir.
   `check-plan.mjs` changed with the multi-phase-plan skeleton, since upstream
@@ -780,7 +782,7 @@ relabeled context-isolated.
 
 cursor/plugins ships a user guide under `pstack/docs/guide/`: a `README.md`
 index, ten chapters (`01-setup.md` through `10-recipes-and-pitfalls.md`)
-and six `images/*.jpg` at `398a438`. It walks a user from setup and prompting
+and six `images/*.jpg` at `8bfaf67`. It walks a user from setup and prompting
 through design, verification, overnight runs and customization. It sits outside
 the pinned `pstack/skills` root and is deliberately not ported, adapted or
 packed.

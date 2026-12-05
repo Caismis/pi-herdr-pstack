@@ -14,7 +14,7 @@ This file maps questions to the skills and files that hold the answers. Those fi
 
 ## What this release ships
 
-This release ships 81 skills and all 23 poteto-mode playbooks: pstack's skills in the tables below, and the skills of Matt Pocock's idea-to-ship flow, mapped in `references/flows.md` (see **Matt Pocock's flows** below). Some workflows are scoped down for Pi. Their rows and phrases below give each limit in one line, and the hub (`../../pstack/poteto-mode/SKILL.md`) and the playbook or skill state it in full. Say the limit when it changes the answer.
+This release ships 82 skills and all 23 poteto-mode playbooks: pstack's skills in the tables below, and the skills of Matt Pocock's idea-to-ship flow, mapped in `references/flows.md` (see **Matt Pocock's flows** below). Some workflows are scoped down for Pi. Their rows and phrases below give each limit in one line, and the hub (`../../pstack/poteto-mode/SKILL.md`) and the playbook or skill state it in full. Say the limit when it changes the answer.
 
 Pstack ships no named roles. Every delegate it launches is a bare pi-herdr-agents subagent that gets a reference prompt as its `systemPrompt`. `/skill:no-comments` launches its comment reviewer this way. A user who wants a named role installs a role pack and asks for that role by name.
 
@@ -118,6 +118,7 @@ The default answer is `/poteto-mode`, which reads most of the others when its st
 | Turn what a finished task taught into skill edits | `/skill:reflect` |
 | Turn what a session taught into guardrails for the repo and its environment: checks, coding standards, `AGENTS.md` pointers | `/skill:retro` |
 | Stop agents from repeating the same mistakes in this repo | `/skill:correct` |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | `/skill:no-prose` |
 | Build a local web page that starts a Pi run per request | `/skill:make-bot-ui`. Loopback only, a fresh `pi -p` run per request, and exposure or installs need authorization |
 | Find their way around pstack | `/skill:poteto-help` |
 
@@ -135,6 +136,7 @@ Close calls:
 - `/skill:prototype` is the procedure. The Prototype playbook (`../../pstack/poteto-mode/playbooks/prototype.md`) is poteto-mode's route to it, and hands the result to Feature.
 - `/skill:recall` rebuilds context across recent sessions in this working directory, never another project's. Resuming one specific session or branch is the Session pickup playbook, `../../pstack/poteto-mode/playbooks/session-pickup.md`.
 - `/skill:figure-it-out` designs one rigorous run and keeps its trail via `/skill:show-me-your-work`. The Orchestrate playbook (`../../pstack/poteto-mode/playbooks/orchestrate.md`) runs a program of many PRs as a depth-1 single-session coordinator with a hand-kept store. It is not an unattended or multi-day runner. The Autonomous run playbook, `../../pstack/poteto-mode/playbooks/autonomous-run.md`, drives one task to a finish condition.
+- `/skill:correct` starts from recurring agent mistakes and encodes fixes. `/skill:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Not in pstack:
 

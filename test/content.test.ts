@@ -216,7 +216,7 @@ describe("package manifest", () => {
 		const paths = pack.files.map(({ path }) => path);
 		// Pre-statechart 0.4.0 packed 128 files. 0.5.0 adds optional statechart
 		// runtime (~29) plus three leaves; v2 (#32-#37) adds Matt Pocock's skills,
-		// 204 files after #37 batch B; the cursor sync adds Lean statechart runtime files and reframe. The test above pins the exact list against
+		// 204 files after #37 batch B; the cursor syncs add Lean statechart runtime files, reframe and no-prose. The test above pins the exact list against
 		// the provenance fixtures; this cap only stops a silent balloon.
 		assert.ok(
 			paths.length <= 240,
