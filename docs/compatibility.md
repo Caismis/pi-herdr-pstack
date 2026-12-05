@@ -4,11 +4,23 @@ Status: pi-herdr-pstack `1.1.0`, on pi-herdr-agents `>=3.10.0`: pstack's skills,
 
 ## Current upstream sync
 
-The post-1.1.0 cursor/plugins sync uses `398a4386fc824cb5e5aa538b156fccc93c73857a`
+The post-1.1.0 cursor/plugins sync uses `8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b`
 at `pstack/skills` with pi-mimir still frozen at
 `f07dd981f62c9c994a5d043ede67d6c63c721454`. Lean support in `statechart`
 requires a preinstalled Lean `v4.34.1` toolchain; TLA+ still uses the pack
 `tla-ts` dependency and no Java.
+
+### What changed from `398a438` to `8bfaf67`
+
+The [upstream diff](https://github.com/cursor/plugins/compare/398a4386fc824cb5e5aa538b156fccc93c73857a...8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b) is one commit (cursor/plugins#1422). Paths below are relative to `pstack/skills` upstream.
+
+| Cursor change | What Pi ships and why |
+| --- | --- |
+| `no-prose` (new) | Port the skill as `/skill:no-prose`. Its inventory names Pi's project skill directories beside `AGENTS.md` and `CLAUDE.md`, and its ablation judge runs on a model family no candidate used. |
+| `poteto-help`, `poteto-help/references/recipes.md` | Add the `no-prose` route, the `correct` versus `no-prose` close call, and the `reframe` and `no-prose` recipes in `/skill:` form. |
+| `poteto-mode/playbooks/eval.md` | Port the new controls (preregistration, control and negative-control arms, ablation, deterministic checks before the judge, swapped-order pairwise judging, baseline pilot, repeat trials, adherence and contamination audit, blinded pairs). Pi keeps its launch, judge-family and session-file rules. |
+
+The guide change (`docs/guide/09-make-it-yours.md`), README and plugin manifests stay outside the Pi distribution; only the excluded guide's hash is recorded.
 
 ### What changed from `bf0c7cd` to `398a438`
 
