@@ -17,8 +17,9 @@ workflow publishes `1.1.0`.
 The `1.0.0` release is a major version. The pi-herdr-agents peer is
 `>=3.10.0`; `/setup-pstack` saves through the host's own approval dialog;
 `/setup-pstack init` and `pstack_apply_task_models` are removed; and Matt
-Pocock's skills ship beside pstack's, in folders by upstream (see the README's
-"Upgrading from 0.6.0"). The 1.0.0 version commit put hand-written notes above
+Pocock's skills shipped beside pstack's, in folders by upstream (see the README's
+"Upgrading from 0.6.0"). They were removed after 1.1.0 (ADR-0005): the pack now
+ships pstack only, from `skills/pstack/`. The 1.0.0 version commit put hand-written notes above
 the generated commit list in `CHANGELOG.md`; `auto-changelog` regenerates the
 whole file, so a later regeneration must keep them.
 
@@ -89,7 +90,7 @@ npm run check        # typecheck, lint, format:check, unit/contract tests
 npm pack --dry-run
 ```
 
-In GitHub Actions the setup, RPC setup and combined-host checks run against the `pi-herdr-agents` devDependency. The optional checks skip because their variables are unset and no sibling pi-herdr-agents checkout exists: roles coexistence (`PI_HERDR_ROLES_PACK`), legacy characterization (`PI_HERDR_AGENTS_LEGACY_HOST`), W1 file provenance and schema pins (`PI_HERDR_AGENTS_SOURCE`), and the upstream skill source-hash reproduction and scope inventory (`PSTACK_MIMIR_SOURCE`, `PSTACK_CURSOR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE`). A green CI run therefore proves only the self-contained checks. Run the full set locally before a release (see [Development](README.md#development)).
+In GitHub Actions the setup, RPC setup and combined-host checks run against the `pi-herdr-agents` devDependency. The optional checks skip because their variables are unset and no sibling pi-herdr-agents checkout exists: roles coexistence (`PI_HERDR_ROLES_PACK`), legacy characterization (`PI_HERDR_AGENTS_LEGACY_HOST`), W1 file provenance and schema pins (`PI_HERDR_AGENTS_SOURCE`), and the upstream skill source-hash reproduction and scope inventory (`PSTACK_MIMIR_SOURCE`, `PSTACK_CURSOR_SOURCE`). A green CI run therefore proves only the self-contained checks. Run the full set locally before a release (see [Development](README.md#development)).
 
 ## First real release (done in 0.1.0)
 
@@ -103,7 +104,6 @@ These steps were completed on the `release/0.1.0` branch:
    ```bash
    PSTACK_MIMIR_SOURCE=/path/to/mimir-pstack-reference \
    PSTACK_CURSOR_SOURCE=/path/to/cursor-pstack-reference \
-   PSTACK_MATTPOCOCK_SOURCE=/path/to/mattpocock-skills \
    PI_HERDR_AGENTS_HOST=/path/to/role-free/pi-herdr-agents \
    PI_HERDR_ROLES_PACK=/path/to/pi-herdr-roles \
    PI_HERDR_AGENTS_SOURCE=/path/to/pi-herdr-agents \

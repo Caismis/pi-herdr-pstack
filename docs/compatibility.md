@@ -1,6 +1,6 @@
 # Compatibility
 
-Status: pi-herdr-pstack `1.1.0`, on pi-herdr-agents `>=3.10.0`: pstack's skills, Matt Pocock's skills and the skills merged from both, with poteto-mode's playbooks (the README lists them).
+Status: pi-herdr-pstack `1.1.0`, on pi-herdr-agents `>=3.10.0`: pstack's skills with poteto-mode's playbooks (the README lists them). After 1.1.0, Matt Pocock's skills and the skills merged from both were removed (ADR-0005).
 
 ## Current upstream sync
 
@@ -28,7 +28,7 @@ The pin identifies the Cursor source we reviewed, not a byte-for-byte mirror. Th
 
 | Cursor change | What Pi ships and why |
 | --- | --- |
-| `reframe`, `statechart`, `poteto-help` | Port the new skill, Lean charts and the Windows/CRLF changes. Merge both user-facing routes into `poteto-help`; its Matt Pocock flow map (`references/flows.md`) needs no change. Upstream statechart tests, corpora and package tooling are not runtime dependencies. |
+| `reframe`, `statechart`, `poteto-help` | Port the new skill, Lean charts and the Windows/CRLF changes. Merge both user-facing routes into `poteto-help`. Upstream statechart tests, corpora and package tooling are not runtime dependencies. |
 | `setup-pstack`, `poteto-mode/worker.md` | Port the three setup budgets and the worker kickoff. Pi uses authenticated host models and an approval dialog, not Cursor's Gemini/Opus model names or rules file. Workers are leaves; they cannot acquire permission from a kickoff rule. |
 | `architect`, `arena`, `reflect` | Keep Pi's design runners, independent judge and redacted-transcript reviewers. Cursor removed three design references and four review prompts. Pi still ships all seven because its playbooks call them. Their recorded source is pi-mimir. |
 | `poteto-mode`, `multi-phase-plan` | Keep the depth-one coordinator and checked plan format. The 23 **Pi** playbooks therefore still include `orchestrate.md`; `multi-phase-plan.md` still calls `scripts/check-plan.mjs`. Neither file exists in current Cursor pstack. The removed upstream checker test and changed scripts package are not distributed; Pi tests its own checker. |
@@ -37,7 +37,7 @@ The pin identifies the Cursor source we reviewed, not a byte-for-byte mirror. Th
 | `automate-me`, `figure-it-out`, `no-comments`, `recall`, `show-me-your-work`, `swarm` | Keep bare Pi delegates, host reasoning preferences, per-project history and independent review rather than Cursor roles and slugs. |
 | `benchmark-checklist`, `technical-writing`, `unslop`, 14 shortened `principle-*` leaves | Keep Pi's examples, numbered rules and links used by its playbooks. Cursor's shorter bodies are context, not replacement primary sources. |
 
-Cursor's plugin manifests, README, named role and user/harness guides remain outside the Pi distribution. No Matt Pocock files or pi-mimir pins changed in this sync.
+Cursor's plugin manifests, README, named role and user/harness guides remain outside the Pi distribution. The pi-mimir pin did not change in this sync.
 
 ## Host baseline
 
@@ -60,7 +60,7 @@ depend on the newer host.
 
 For 1.1.0, the release commit must pass `npm run check` (typecheck, lint,
 format and the test suite) with every upstream checkout set
-(`PSTACK_CURSOR_SOURCE`, `PSTACK_MIMIR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE`)
+(`PSTACK_CURSOR_SOURCE`, `PSTACK_MIMIR_SOURCE`)
 and `PI_HERDR_AGENTS_SOURCE`, so the skill source hashes, the per-upstream
 scope pins and the host file and schema pins are checked against their
 pinned commits. A check whose variable is unset (for example roles
@@ -74,12 +74,9 @@ this file. What the suite proves:
   revisions, the refusals (older host, no dialogs, subagent, malformed
   config, the removed `/setup-pstack init`) and the written config.
 - `/poteto-mode` state, hub loading and skill resolution run on the same SDK.
-- Content contracts check each skill's text: publishing grants, the trust
-  rules for tracker content and transcripts, fail-closed preflights, session
-  header checks, and the provenance hash of every shipped file.
-- Shipped shell libraries run with piped answers and stubs: wizard's GitHub
-  writes go only to the confirmed repository (under `/bin/bash`, 3.2 on
-  macOS), and diagnosing-bugs' capture helper prints every value.
+- Content contracts check each skill's text: authorization rules, the trust
+  rule for transcripts, session header checks, and the provenance hash of
+  every shipped file.
 
 None of this shows that a live model follows the skills, and real Herdr child
 launches and worktree lifecycle are not covered here.

@@ -4,7 +4,7 @@ This package supplies the full unprefixed pstack skill inventory and a small Pi 
 
 ## Current scope
 
-All 82 skills and 23 playbooks ship, and pi-herdr-agents, pi-herdr-roles and pi-herdr-pstack are published on npm via trusted publishing. The pack merges two upstreams in folders under `skills/` (ADR-0003), each with its own pin in `test/fixtures/upstream-scope.json`: `skills/pstack/` holds the 56 pstack-only skills (cursor/plugins, with its pi-mimir port; optional `statechart` uses the pack's `tla-ts` dependency and needs no Java) and `skills/mattpocock/` holds `setup-repo`, the spec, ticket and triage flow (#33) and the gap skills `research`, `handoff`, `to-questionnaire`, `wizard`, `codebase-design`, `improve-codebase-architecture` and `pr` (#34) and `code-review`, `diagnosing-bugs`, `retro` and `writing-for-agents` (#37), adapted from mattpocock/skills (MIT), and `skills/merged/` holds `tdd` and `teach` (#36), `prototype` (pstack's Prototype playbook with Matt's skill) and `poteto-help` (with Matt's `ask-matt` flow map) (#37), each combining both upstreams (the upstream-scope check flags either source changing). Matt's `chief-of-staff` was dropped (#37) and `wait-what` awaits a decision; skill names are unprefixed and unique across folders. Releases follow `RELEASING.md`; version bumps on `main` publish. Historical wave plans were deleted; they remain readable at commit `96910f507046285071453b660099b0c3549e6161` under `docs/plans/`.
+All 59 skills and 23 playbooks ship, and pi-herdr-agents, pi-herdr-roles and pi-herdr-pstack are published on npm via trusted publishing. Every skill lives in `skills/pstack/` (ADR-0003, ADR-0005): ported from cursor/plugins `pstack/skills`, the one synced upstream with its pin in `test/fixtures/upstream-scope.json`, with provenance from its pi-mimir port, frozen at its pin (ADR-0004). Optional `statechart` uses the pack's `tla-ts` dependency and needs no Java. Matt Pocock's skills and the `skills/merged/` folder were removed (ADR-0005). Skill names are unprefixed and unique. Releases follow `RELEASING.md`; version bumps on `main` publish. Historical wave plans were deleted; they remain readable at commit `96910f507046285071453b660099b0c3549e6161` under `docs/plans/`.
 
 Use `pi-herdr-agents` for the execution host; Herdr is the terminal multiplexer. Do not prefix skill names. `poteto-mode` and `/setup-pstack` are retained; pstack contributes no named roles and delegates use deliberate bare prompts. The other roles belong to the optional `pi-herdr-roles` package. `/iterate` and `/btw` are not part of this pack. `/setup-pstack` writes task models and thinking only through pi-herdr-agents' `subagents_write_task_models`, whose own dialog approves every write (ADR-0002); pstack has no writer gate or apply tool.
 
@@ -15,7 +15,7 @@ No pushes, PR creation, merges, package publication, release-triggering version 
 - Do not import pi-herdr-agents internals. Pstack contributes no named roles and must not register a role directory; comment-sicko is a bare delegate prompt under `skills/pstack/no-comments/references/`. If a role is later authorized, use the public `pi-herdr-subagents:roles:discover:v1` protocol.
 - Declare pi-herdr-agents as a peer and an explicit Pi installation prerequisite. A peer declaration is not extension activation.
 - Keep initial experimental packages private. A temporary peer range is not a published compatibility promise; record the exact candidate host SHA used in tests.
-- Preserve applicable upstream license notices and record file provenance; `setup-repo` and any later `skills/mattpocock/` skill follow upstream's wording and change only what Pi requires.
+- Preserve applicable upstream license notices and record file provenance.
 - Follow the installed Pi documentation and verify APIs against the actual tested SDK/runtime, not stale sibling node_modules.
 - Use isolated `PI_CODING_AGENT_DIR` and test-owned configuration. Never edit the user's credentials, model preferences, package settings or installed extensions.
 - New roles and skills must close their dependencies. Never replace a missing named role with an unannounced bare agent.
@@ -31,6 +31,8 @@ Before reporting completion, inspect the diff, run declared package checks, `npm
 
 ## Agent skills
 
+These are this repository's own docs for agents working on it; no shipped skill reads them.
+
 ### Issue tracker
 
 Issues and specs live in GitHub Issues for `giuseppecrj/pi-herdr-pstack`, managed with `gh`. See `docs/agents/issue-tracker.md`.
@@ -45,4 +47,4 @@ Single-context: `GLOSSARY.md` at the repo root and ADRs in `docs/adr/`. See `doc
 
 ### Upstream sync
 
-The weekly sync of cursor/plugins and mattpocock/skills: see `docs/agents/upstream-sync.md` (`npm run upstream:drift` reports the drift). pi-mimir is frozen at its pin and not synced (ADR-0004).
+The weekly sync of cursor/plugins: see `docs/agents/upstream-sync.md` (`npm run upstream:drift` reports the drift). pi-mimir is frozen at its pin and not synced (ADR-0004).

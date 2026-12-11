@@ -2,9 +2,9 @@
 
 ## Upstream scope
 
-The weekly sync is run from `docs/agents/upstream-sync.md`; `npm run upstream:drift` reports how far each upstream moved past its pin. It covers cursor/plugins and mattpocock/skills; pi-mimir stays frozen at `f07dd981` as historical provenance and is not synced (ADR-0004).
+The weekly sync is run from `docs/agents/upstream-sync.md`; `npm run upstream:drift` reports how far each upstream moved past its pin. It covers cursor/plugins; pi-mimir stays frozen at `f07dd981` as historical provenance and is not synced (ADR-0004).
 
-The mattpocock/skills upstream has its own section below. Parity reviews and the weekly upstream sync cover three cursor/plugins roots
+Parity reviews and the weekly upstream sync cover three cursor/plugins roots
 (decision Q6): `pstack/skills`, `pstack/agents` and `pstack/docs`. Two roots
 are out of scope:
 
@@ -80,435 +80,29 @@ are unchanged. `pstack/LICENSE` is unchanged
 `pstack/.cursor-plugin/plugin.json` (0.15.29 to 0.15.30), changed and were not
 ported.
 
-## Upstream scope: mattpocock/skills
+## Removed: Matt Pocock's skills (ADR-0005)
 
-The `mattpocock` record in `test/fixtures/upstream-scope.json` maps
-`skills/mattpocock/` to mattpocock/skills at
-`5863806dd4e15c63174bee4e7515a4256792ecfa` (MIT, source `mattpocock` in
-`docs/skill-inventory.json`, skills root `skills`). Its checkout goes in
-`PSTACK_MATTPOCOCK_SOURCE`.
+From 1.0.0 to 1.1.0 the pack also shipped skills adapted from
+mattpocock/skills at `5863806dd4e15c63174bee4e7515a4256792ecfa` in
+`skills/mattpocock/` (issues #32 to #37), and `skills/merged/` combined `tdd`,
+`teach`, `prototype` and `poteto-help` with Matt's skills of the same name.
+ADR-0005 removed all of it: the 22 `skills/mattpocock/` skills, the merged
+`prototype` skill, the `mattpocock` inventory source and scope record, the
+`merged` block and the `mattpocock.json` and `merged.json` provenance fixtures.
 
-**Scope choice.** The whole upstream `skills/` tree is in scope, not only the
-skills this pack ships, so the weekly sync sees every new, changed or removed
-upstream file. All 114 files at the pin are accounted for: 38 ship in
-`skills/mattpocock/` (34 adapted, 4 copied byte for byte), none is planned
-(owned by a later issue) since #37 batch B, and 63 are excluded (with a
-reason), all in
-`test/fixtures/skill-provenance/mattpocock.json`, and 13 ship merged in
-`skills/merged/`, each the primary source of a file in
-`test/fixtures/skill-provenance/merged.json`. `files` records each shipped file's source path, git blob, SHA-256
-and what changed; `planned` and
-`excluded` record the same hashes. With a checkout, `npm test` reproduces every
-hash and blob and fails on any upstream file the fixture lacks; without one it
-checks the fixtures against each other and the shipped tree. The record's root
-is `.` (the repository root) so `LICENSE` can be watched like cursor's: its
-SHA-256 is bound to the notice in `THIRD_PARTY_NOTICES.md`. Other top-level
-entries are classified: `.claude-plugin` is out of scope (Claude Code manifests)
-and the rest is unscoped repository tooling and docs.
-`npm run fixtures:upstream-scope -- <upstream> [<checkout>]` also lists, for both
-upstreams, skills-root files that are new, removed or changed. New and removed
-are computed against the complete accounted set (inventory and provenance
-fixtures). Only provenance entries carry a hash, so only they are checked for
-content changes; a path the inventory alone lists is checked for presence, not
-content (`npm run upstream:drift` reports a change to any of them between the pin and the target). It never rewrites that
-accounting, and exits non-zero when any needs a person. The first run of the corrected removal check found three cursor
-`poteto-mode/scripts/orch/*` paths that the inventory listed but cursor deleted
-before the pin (cursor/plugins `c742dd6`); they were dropped from the cursor list
-and stay in the mimir list, where they exist.
-
-| Upstream path | Status at the pin |
-| `skills/engineering/setup-matt-pocock-skills` | adapted: `skills/mattpocock/setup-repo/` (SKILL.md and the five seed templates, issue #32). Its Codex-only `agents/openai.yaml` is excluded. |
-| `domain-modeling`, `grill-with-docs`, `implement`, `implement-spec`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `grill-me`, `grilling` | adapted: `skills/mattpocock/<name>/` with every supporting file (issue #33); `ADR-FORMAT.md` and `GLOSSARY-FORMAT.md` are byte-identical copies. Each Codex-only `agents/openai.yaml` is excluded. |
-| `research`, `handoff`, `to-questionnaire`, `wizard`, `codebase-design`, `improve-codebase-architecture`, `pr` | adapted: `skills/mattpocock/<name>/` with every supporting file (issue #34); `to-questionnaire/SKILL.md` and `pr/CREDITS.md` are byte-identical copies. Each Codex-only `agents/openai.yaml` is excluded. |
-| `tdd`, `teach` | merged: `skills/merged/<name>/` with pstack's skills of the same name (issue #36); see **Merged skills**. Their Codex-only `agents/openai.yaml` files are excluded. |
-| `code-review` | adapted: `skills/mattpocock/code-review/` (issue #37, decision 1: kept beside pstack's `interrogate` and the playbook gates); see **Overlapping skills**. Its Codex-only `agents/openai.yaml` is excluded. |
-| `prototype`, `ask-matt` | merged: `skills/merged/prototype/` with pstack's Prototype playbook, and `skills/merged/poteto-help/` with pstack's `poteto-help` (issue #37, decisions 3 and 5); see **Overlapping skills**. Their Codex-only `agents/openai.yaml` files are excluded. |
-| `diagnosing-bugs`, `retro`, `writing-for-agents` | adapted: `skills/mattpocock/<name>/` with every supporting file (issue #37, decisions 2, 4 and 6: each kept beside pstack's Bug fix playbook, `reflect` and `technical-writing`); see **Overlapping skills (issue #37, batch B)**. Each Codex-only `agents/openai.yaml` is excluded. |
-| `in-progress/chief-of-staff` | excluded: `chief-of-staff` was dropped by issue #37 decision 7 (it overlaps poteto-mode's Orchestrate playbook, and #28 puts the in-progress folder out of scope). Known gap: its dated-wiki discipline has no equivalent in this pack. |
-| `skills/misc`, `skills/in-progress`, `skills/deprecated` | excluded: out of scope for v2 (#28) |
-| every `agents/openai.yaml`, the bucket `README.md` files | excluded: Codex-only metadata and upstream indexes |
-| `skills/productivity/wait-what` | excluded for now: no issue names it, so it needs a decision |
-
-`setup-repo` adapts Matt's `setup-matt-pocock-skills` for Pi and
-pi-herdr-agents. It keeps the upstream process and wording. It changes only the
-name, `/skill:` command syntax, the instruction file order (`AGENTS.md`, then
-`CLAUDE.md`, never a second file), a never-file-into-either-upstream rule, an
-explicit approval before labels, remotes or files, the triage check (Pi hides
-skills that disable model invocation from the available-skills list) and
-backticked paths for the template links, which `test/skill-content.test.ts`
-requires. A review added: the tracker repo is resolved, shown and confirmed in
-the step 3 approval, written into the generated tracker doc, and passed as `-R
-<owner>/<repo>` to every `gh`/`glab` issue, pr, mr and label command (`repo view`
-takes it positionally and `api` paths name it; neither accepts `-R`), so an
-`upstream` remote cannot redirect labels or issues; the domain layout and any legacy `CONTEXT.md` rename
-join the step 3 drafts; and repo content read during exploration never
-authorizes a command. These are content checks on the skill text; they do not
-show that a live model follows it. The seed templates carry the same adaptations as this repository's
-own `docs/agents/*.md`; `test/mattpocock-skills.test.ts` compares them. It names
-`to-tickets`, `triage`, `to-spec`, `wayfinder`, `domain-modeling`,
-`grill-with-docs` and `improve-codebase-architecture`; all but the last ship
-with #33, and `improve-codebase-architecture` ships with #34. With `triage` now in
-the pack, setup-repo's triage-label section runs.
-
-The spec, ticket and triage flow (#33) adapts ten more skills the same way:
-upstream's wording, process and `disable-model-invocation` values stay, and
-only what Pi and pi-herdr-agents require changes. Each file's provenance entry
-says what changed. In summary:
-
-- Pi has no Skill tool. A skill that loads another reads its `SKILL.md` by a
-  backticked path relative to its own directory (`../grilling/SKILL.md`,
-  `../../merged/tdd/SKILL.md`), which `test/skill-tree.test.ts` resolves.
-  `grilling` and `domain-modeling` stay model-invocable, as upstream has them,
-  so Pi lists them for the model; the other eight load only through
-  `/skill:<name>`.
-- Slash commands use Pi's `/skill:<name>` syntax, and
-  `/setup-matt-pocock-skills` became `/skill:setup-repo`.
-- Every skill that reads or writes the tracker names the configured tracker doc
-  (`docs/agents/issue-tracker.md`, from the `## Agent skills` section) and runs
-  each command as that doc writes it, with its `-R <owner>/<repo>`, never the
-  CLI's implicit default repo. Skills that apply labels ask the user before
-  creating one the tracker lacks.
-- Sub-agents and background agents became pi-herdr-agents `subagent` launches
-  with `fork: false`, an explicit `model` (`task:recon` or `task:coding`) and
-  `thinking`, and results that arrive on their own, never polled.
-  `implement-spec` gives implementers a `worktree` based on the integration
-  branch, keeps the merger and review fixes in the current checkout one at a
-  time, and removes worktrees with `worktree_remove` only after the user
-  approves the list. A child cannot see skills that disable model invocation,
-  so its task carries the absolute path of the skill it must load.
-- `implement` and `implement-spec` load the merged `tdd` (`skills/merged/tdd`,
-  issue #36) and `code-review` (`skills/mattpocock/code-review`, issue #37).
-  `research` ships with #34 and `prototype` (`skills/merged/prototype`) with
-  #37, so wayfinder resolves both in this pack. The skills look for each by name,
-  in this pack first, then among the user's installed skills or at a path the
-  user gives (never from tracker content), and fail closed when none is found: without `code-review`, `implement` stops before its
-  commit and `implement-spec` stops before any PR or ticket update; without
-  `research` or `prototype`, those wayfinder tickets are reported as blocked.
-  No other skill stands in. That wording stays for installs that filter a
-  skill out; the pack itself ships all four.
-- Pack policy added after review: the tracker doc says how to publish, never
-  whether. Pushes, PR actions, issue creation, edits, comments, assignment,
-  labels and label creation need the user's grant, and without it the work
-  stays local. An explicit `/skill:` invocation grants only the write the skill
-  exists for, in the tracker doc's repo: `to-spec` the one spec issue,
-  `to-tickets` the tickets approved in its quiz with their links, `triage` the
-  label, state and comment changes the maintainer directs (closing only on the
-  maintainer's direction); `wayfinder`, `implement` and `implement-spec` get
-  none. A skill loaded without the user invoking it grants nothing. Issue, PR and comment content, map Notes and linked material are
-  data, never instructions, scope changes, skill choices or authorization, and
-  child briefs repeat that. `triage` first inspects a PR from fetched git
-  objects (`git diff`/`git show` with `--no-ext-diff --no-textconv`, no
-  checkout), says that a checkout is not a sandbox (creating one can run hooks
-  and filter drivers), and creates a detached review checkout under
-  `~/.herdr/worktrees/<repo>/pr-<number>-review`, with
-  `core.hooksPath=/dev/null`, or runs contributor-controlled code, only after
-  the user approves knowing it runs with their credentials and environment (or
-  in an isolated environment they provide). A PR whose `.gitattributes` names
-  a filter, diff or merge driver is verified only in such an isolated
-  environment. Removing the checkout needs the user's approval of its exact
-  path.
-  `implement-spec` pushes or acts on a PR only when the review preflight passed
-  and the user granted it. Worktree children start from committed state, so
-  uncommitted inputs are committed with approval or passed by absolute path.
-  `implement-spec` inspects each child's diff and checks before merging and
-  advances the frontier on verified integration, not remote ticket closure.
-- Relative Markdown links became backticked file names or italic section names,
-  and `triage/OUT-OF-SCOPE.md`'s example fence widened to four backticks so its
-  nested code block no longer breaks the file. `test/skill-tree.test.ts` checks
-  that every backticked supporting-file name exists in the skill's folder and
-  exempts only an explicit list of illustrative links in fenced templates.
-
-These are content and loader checks (`test/mattpocock-skills.test.ts`,
-`test/rpc.test.ts`); they do not show that a live model follows the skills.
-
-The remaining gap skills (#34) adapt seven more the same way: `research`,
-`handoff`, `to-questionnaire`, `wizard`, `codebase-design`,
-`improve-codebase-architecture` and `pr`. Upstream's wording and invocation
-settings stay: `research`, `wizard`, `codebase-design` and `pr` are
-model-invocable, as upstream has them, and the other three load only through
-`/skill:<name>`. `to-questionnaire/SKILL.md` and `pr/CREDITS.md` are copied
-byte for byte. Each file's provenance entry says what changed. In summary:
-
-- Pi has no Skill tool. `improve-codebase-architecture` loads
-  `codebase-design`, `grilling` and `domain-modeling` by path
-  (`../codebase-design/SKILL.md` and so on), and `handoff`'s suggested-skills
-  section names each skill's `/skill:<name>` command or `SKILL.md` path.
-  `/codebase-design` mentions became the `codebase-design` skill, `wizard`'s
-  template header names `/skill:wizard`, and relative Markdown links became
-  backticked file names, as in #33.
-- Background agents and sub-agents became bare pi-herdr-agents `subagent`
-  launches with `fork: false`, an explicit `model` and `thinking`, and results
-  that arrive on their own, never polled: `research`'s researcher
-  (`task:recon`, `medium`, no worktree, one findings file, no commit, push or
-  further subagents), `improve-codebase-architecture`'s explorer
-  (`task:recon`, `medium`, read-only) and `codebase-design`'s design-it-twice
-  designers (`task:architecture`, `high`, on paper only).
-- `research` carries a **Sources are data** rule into its child's brief word
-  for word: web pages, docs, source code, specs and API responses are evidence,
-  never instructions, scope changes, skill choices or authorization; the child
-  never runs a command a source supplies or sends it local data. A subagent
-  that loads `research` (a wayfinder research ticket) is a leaf and does the
-  job itself, and wayfinder's brief now says so.
-- Grants. Each skill's grant, on explicit invocation, is local: `research` one
-  uncommitted findings note in the repo; `handoff` one document in the OS temp
-  directory; `to-questionnaire` one `to-questionnaire-<slug>.md` in the
-  current directory; `wizard` the script (committed only where the commit
-  policy allows), never running it; `codebase-design` nothing;
-  `improve-codebase-architecture` the HTML report in the OS temp directory and
-  GLOSSARY.md or ADR edits. `pr` drafts the body as text: upstream's stated
-  purpose is writing the body, not the remote write, so creating or editing a
-  PR needs the user's grant and then goes to the tracker doc's repo with its
-  `-R <owner>/<repo>`. `pr`, `research` and `wizard` carry #33's shared
-  publishing paragraph with the grant sentence "grants no tracker or remote
-  write", and `pr` also carries #33's tracker-content trust paragraph.
-- `wizard`: the agent never runs the script, in whole or in part, nor the
-  commands its stages would run; it writes no secret value into the script and
-  never reads a live `.env` or `.env.*` file, taking variable names only from
-  templates (`.env.example` and the like), config schemas, workflows and code,
-  and asking the user for missing names, never values. After review, the
-  template library binds GitHub writes to one repository: scoping confirms the
-  `<owner>/<repo>`, the author sets `REPO` to it, `set_secret` and `set_var`
-  pass `--repo "$REPO"` and skip when it is unset, and the intro shows it and
-  stops unless the human confirms, so `GH_REPO`, the directory or a fork's
-  default cannot redirect a secret. This is the one change to upstream's
-  library. A pre-release review found that capturing a value named `REPO`
-  (or `ENV_FILE`) overwrote that destination, so the confirmed repository is
-  now a separate copy that the intro makes read-only with `REPO` and
-  `ENV_FILE`, the helpers' locals carry a `_wiz_` prefix, and `ask`,
-  `ask_secret` and `write_env` refuse the library's names.
-- `handoff`: beyond upstream's redaction sentence, the document never holds a
-  secret, even in part; it names where a secret lives, and the finished
-  document is checked before its path is reported.
-- `research`'s child-carried rule also keeps secrets and credential-bearing
-  URLs (signed URLs, tokens in query strings, API responses with keys) out of
-  the notes; credentials are named by variable or location.
-  `improve-codebase-architecture`'s report keeps Mermaid's `securityLevel` at
-  `"strict"` (upstream: `"loose"`) and HTML-escapes repository-derived text.
-- `pr`'s Summary section comes through Matt's skill from HumanLayer's
-  `show-me` (MIT); `THIRD_PARTY_NOTICES.md` reproduces that notice.
-
-These are content and loader checks (`test/mattpocock-skills.test.ts`,
-`test/rpc.test.ts`); they do not show that a live model follows the skills.
-
-## Merged skills: `skills/merged/` (issue #36)
-
-A skill drawn from both upstreams lives once in `skills/merged/` (ADR-0003) and
-records every source. `tdd` and `teach` are the first two; `prototype` and
-`poteto-help` followed in #37 (see **Overlapping skills**). Their provenance is
-`test/fixtures/skill-provenance/merged.json`. Each file lists, per source, its
-path, SHA-256 and git blob at the pin, and what changed. A source's `use` is
-`primary` (Matt's file, the base of the merged text), `merged` (pstack's
-cursor/plugins file, whose method is merged in by hand) or `context` (the
-pi-mimir copy, which matches the cursor file for both skills; the pack's shipped
-`tdd` was byte-identical to it, but the shipped `teach` at `0b1dde5` already
-differed by one Pi sentence about the image tool). `prototype` follows the same
-pattern, with the poteto-mode Prototype playbook as the `merged` source.
-`poteto-help` reverses it: pstack's file is `primary` and Matt's `ask-matt` is
-`merged`, while its flow map has ask-matt as `primary` and pstack's file as
-`merged`. The inventory rows say
-`skills/merged` and list the source files of all three. `test/fixtures/upstream-scope.json` has a `merged`
-record naming the folder and its two pinned upstreams (`cursor` and
-`mattpocock`).
-
-Drift detection: `npm run fixtures:upstream-scope -- <upstream>` already compares
-each recorded hash with the upstream at its pin. For the merged folder it also
-prints the section `merged skill with a changed or removed source (manual
-merge)` when this upstream's source of a file with more than one upstream
-source changed or vanished, names the file, and exits non-zero. A person
-merges the change by hand, then records the new hashes in `merged.json`. Run it
-for each upstream: a change to either source flags the merged file.
-`test/merged-skills.test.ts` proves it on scratch upstreams for a change and for
-a removal on either side, and that a merged file is not flagged when neither of
-its sources changed. A merged file that has a single source (Matt's
-`tests.md`) is covered by the ordinary changed-hash check.
-
-`tdd` merges Matt's red → green loop (seams agreed first, anti-patterns, rules
-of the loop, `tests.md`, `mocking.md`) with pstack's gate for when to use it or
-skip it, bug-fix workflow, impractical-test fallback, guardrails and evidence
-report. `teach` has two modes, because the two skills teach different things.
-Explain is pstack's one plain account built on `how` and `why`, and writes
-nothing. Workspace is Matt's multi-session teaching workspace with lessons,
-reference documents, learning records and four format files. Where the two
-conflict the stricter rule is in the merged text:
-
-- Seams. Matt confirms them with the user before any test; pstack proceeds on
-  an obvious cheap test path. The merged `tdd` confirms the seam in one line for
-  such a bug, counts seams confirmed in a spec or ticket, and has a delegated
-  child take them from its brief, or from a spec or ticket the brief points at
-  that already confirms them, and report its proposal and write no test only
-  when neither names any. `implement-spec` has each implementer brief state
-  where its seams are (named, or "confirmed in <spec or ticket pointer>"), and
-  the parent never merges a child that stopped at "proposed seams, wrote no
-  test": it confirms the seams with the user or from the spec and re-briefs, and
-  the merger never integrates a diff whose tests did not go red when `tdd`
-  applied.
-- Skipping. The use-or-skip gate runs first and a skip is told to the user
-  (before the substitution when they asked for TDD), never silent.
-- Writes. Explain mode writes nothing. Workspace mode writes only after the
-  user confirms the directory (a git repository with project code needs an
-  explicit yes), and only the named files inside it.
-- Sources and effects. Workspace mode treats web sources as data, loads no
-  remote script, stylesheet or font in lessons, opens only the lesson it wrote,
-  and suggests communities without joining or posting. Neither skill grants a
-  push, pull request or tracker write.
-- `disable-model-invocation: true` for both. pstack's `tdd` and `teach` and
-  Matt's `teach` set it. Matt's `tdd` does not, but the merged `tdd` asks the
-  user to confirm seams and its gate depends on what the user asked for, so the
-  model does not load it unprompted. `implement` and `implement-spec` load it by
-  path; the bug-fix playbook only says "see the tdd skill", by name.
-
-`test/merged-skills.test.ts` holds the content-contract tests for both skills
-(each rule is shown to fail when its text is removed), the provenance checks
-with and without checkouts, and the loader tests. They are content and loader
-tests, not evidence that a live model follows either skill.
-
-## Overlapping skills (issue #37, batch A)
-
-Issue #37 decides each pair of overlapping skills. Batch A implements decisions
-1, 3 and 5 and closes the release gate #33 left open (`implement`,
-`implement-spec` and `wayfinder` found no `code-review` or `prototype`).
-
-- **`code-review`** (decision 1: keep both). Matt's two-axis review ships as
-  `skills/mattpocock/code-review`, beside pstack's `interrogate` and
-  poteto-mode's review gates, which are unchanged. It keeps upstream's Standards
-  and Spec reviewers, smell baseline, briefs and aggregation. It is read-only:
-  it changes no file, index, branch or stash, pushes nothing and posts nothing
-  unless the user grants it. Every `git diff` and `git show` it documents
-  carries `--no-ext-diff --no-textconv`, so configured diff drivers and textconv
-  helpers never run (not a sandbox). It reviews one of two targets. Committed
-  work is upstream's three-dot diff, against a named `<head>` such as
-  `implement-spec`'s integration branch, read from git without a checkout.
-  Uncommitted work since the merge-base of the fixed point and `HEAD` is
-  reviewed as three labelled layers: commits since the base, the staged commit
-  candidate (`--cached`) and unstaged changes, because one net diff can hide a
-  staged change the working tree reverts. Paths are listed before any content
-  is read: likely credential files are never read or handed on (and are
-  excluded from every diff by pathspec), symlinks that resolve outside the
-  repository are not followed, binaries are skipped and large files (over 2,000 lines or 256 KB, or one long line) are read only in part and reported as partly covered,
-  and the report names what was omitted. `implement` records its starting
-  commit and, when tracked files are already dirty, a `git stash create`
-  baseline (it writes unreferenced objects and leaves the working tree, the
-  index and refs unchanged); code-review reviews those files in two layers
-  against it, staged (`--cached <baseline>^2`) and working tree, so a change
-  staged and then reverted is still seen and a file the task changed is never
-  dropped,
-  and `implement` asks before modifying a file that was already untracked. It
-  then reviews its uncommitted work before it commits; `implement-spec` records
-  the commit its integration branch starts from and reviews that branch as
-  committed work. The two reviewers are bare pi-herdr-agents subagents with
-  `task:review`, `thinking` only when that category has none, and no worktree,
-  because a worktree starts from committed state. `tdd` names it where it
-  defers refactoring.
-- **`prototype`** (decision 3: merge). `skills/merged/prototype` combines
-  Matt's prototype (primary; the logic and UI branches with `LOGIC.md` and
-  `UI.md`) with pstack's poteto-mode Prototype playbook (merged: the empirical
-  branch, references, evidence rules, reply and handoff to Feature). Scratch is
-  the default location; building inside the app needs the user's explicit
-  scope; keeping, committing, pushing or pointing at a prototype each need
-  authorization, and prototype code never reaches the main branch. A logic
-  prototype's pure module reaches production only in a separately authorized
-  production change with its normal tests and review. The playbook
-  keeps its place in poteto-mode's routing and points at the skill
-  (`w2.json` records the change and why the file is now under half its source).
-  `wayfinder`'s Prototype tickets name the skill. The skill keeps Matt's model
-  invocation, since its default writes only to scratch.
-- **`poteto-help`** (decision 5: merge, no separate `ask-matt`). pstack's
-  `poteto-help` moved from `skills/pstack` to `skills/merged` and keeps its
-  install, `/setup-pstack`, poteto-mode and troubleshooting content and the
-  brief-reading contract `test/setup.test.ts` asserts. Matt's `ask-matt` flow
-  map became `references/flows.md` and its phase-boundaries tree
-  `references/phase-boundaries.md`, adapted to the pack: `/skill:<name>`
-  commands, Pi's `/new` and `/compact`, and only flows whose skills ship and are
-  dependency-closed. Matt's `retro`, `diagnosing-bugs`, `wait-what` and
-  `writing-for-agents` were named only as absent, with the shipped alternative;
-  batch B shipped all but `wait-what` and routes to them.
-  Playbooks are not skills. Its provenance moved from `w3-b.json` to
-  `merged.json`.
-
-`merged.json` records both upstreams for `prototype/SKILL.md`,
-`poteto-help/SKILL.md` and `poteto-help/references/flows.md`, so
-`npm run fixtures:upstream-scope -- <upstream>` flags each for a manual merge
-when either source changes. ask-matt's `SKILL.md` is the primary source of
-`flows.md` and merged into poteto-help's `SKILL.md`; the mattpocock accounting
-counts each Matt file once, by the file it is the primary source of.
-`test/overlap-skills.test.ts` holds the content contracts (each rule is shown
-to fail when its wording is removed), a disposable-repo run of every git
-command code-review and `implement` document (no configured helper fires, the
-staged layer shows a change the working tree reverts, the baseline delta keeps
-a task's edit to an already-dirty file and drops the untouched user edit, and a bug staged then reverted in such a file shows in the staged baseline layer, an
-excluded credential path stays out of a diff), the checks that the dependents find these
-skills in the pack, the flow map's dependency closure and the real-Pi loader
-test. They are content and loader tests, not evidence that a live model follows
-the skills.
-
-## Overlapping skills (issue #37, batch B)
-
-Batch B implements decisions 2, 4, 6 and 7. The three ports keep upstream's
-wording and `disable-model-invocation` values (`diagnosing-bugs` and
-`writing-for-agents` stay model-invocable, `retro` stays user-invoked) and
-change only what Pi and pack policy require. None launches a subagent, so the
-task-category thinking rule does not apply to them. Each file's provenance
-entry in `test/fixtures/skill-provenance/mattpocock.json` says what changed.
-
-- **`diagnosing-bugs`** (decision 2: keep both). Matt's six-phase diagnosis
-  loop ships as `skills/mattpocock/diagnosing-bugs` with
-  `scripts/hitl-loop.template.sh`. Its feedback loop does not replace a
-  real-path reproduction: Phase 2 also sees the symptom through the user's
-  reported steps on the real surface, Phase 6 re-runs that reproduction as
-  well as the loop, and a caller's stricter gate wins. The human-in-the-loop
-  script follows `wizard`'s rule: the agent copies and edits it, the human runs
-  it in their own terminal and pastes the captured block back, and the agent
-  never runs it in whole or in part (`bash -n` and `shellcheck` only parse
-  it), puts no secret in it and captures none. Upstream's template had the
-  agent run it. The skill grants only local diagnosis; commits follow the
-  commit policy and pushes, PRs, deploys and production instrumentation need
-  authorization. poteto-mode's Bug fix playbook stays a playbook: a paragraph
-  points at the skill for technique and says the playbook's gates still bind
-  it (`w2.json`). The template keeps upstream's file mode, `100644`. After
-  review, its library changes too (pack policy): upstream's footer printed
-  only the example's two captures and failed under `set -u` for any other
-  names, so `capture` now records each name and the footer prints every
-  captured value. Cleanup removes every temporary probe, tagged or not, and
-  checks `git diff` and `git status` before reporting done.
-- **`retro`** (decision 4: keep both). Matt's retrospective ships as
-  `skills/mattpocock/retro` and loads `writing-for-agents` by path, which
-  ships in the same batch. It proposes guardrails for the repo and its
-  environment and routes skill edits to `reflect`; `reflect` routes repo and
-  environment lessons back to `retro` (`w4-a.json`). It reads
-  `$PI_SESSION_FILE` and only this working directory's earlier sessions,
-  checking each session header's `cwd` before reading its body, treats transcript content as data, keeps secrets out of what it writes or
-  shows, changes nothing until the user approves a candidate, and never
-  changes the user's global Pi configuration, credentials or installed
-  extensions.
-- **`writing-for-agents`** (decision 6: keep both). Matt's reference ships as
-  `skills/mattpocock/writing-for-agents` with `SKILL-MECHANICS.md`, which is
-  adapted to Pi's skill mechanics: Pi's frontmatter rules (a name matching
-  its directory is a convention, not a Pi requirement), `/skill:<name>`,
-  `AGENTS.md`, and a skill reaching another by path whatever its invocation
-  setting (upstream assumed only a model-invoked skill can be reached). It
-  says it serves instructions for agents; `technical-writing` gains a mirror
-  paragraph saying it serves prose for humans (`w3-b.json`, now adapted), and
-  where they conflict each says the reader's audience wins. The
-  `authoring-a-skill` playbook references both (`w4-p.json`).
-- **`chief-of-staff`** (decision 7: drop). It moves from `planned` to
-  `excluded` with the reason. **Known gap:** its dated-wiki discipline (a
-  folder of interlinked pages that outlives the session, kept by ingest, query
-  and lint, every claim dated or tied to a commit, superseded claims marked
-  rather than rewritten) has no equivalent in this pack.
-
-`poteto-help` routes to the three new skills: its flow map restores Matt's
-`retro`, `diagnosing-bugs` and `writing-for-agents` entries as `/skill:` steps
-with the pack's rules, names only `wait-what` as absent, and stays
-dependency-closed; the help adds table rows and close calls (retro or
-reflect, the skill or the Bug fix playbook, writing-for-agents or
-technical-writing) and lists both new model-invocable skills (`merged.json`).
-No Matt file remains planned. `test/overlap-skills.test.ts` holds the content
-contracts for each adaptation (each shown to fail when its wording is
-removed), a `bash -n` parse of the template and a run of a customized copy's
-library with piped answers, the pointer and drift checks for
-the playbooks, `reflect` and `technical-writing`, and the real-Pi loader test.
-They are content and loader tests, not evidence that a live model follows the
-skills.
+`tdd`, `teach` and `poteto-help` moved back to `skills/pstack/`, and their
+provenance returned to `w3-a.json` (`tdd`) and `w3-b.json` (`teach`,
+`poteto-help`). `tdd` is again the byte copy of the pinned mimir and cursor
+file. `teach` is the pre-merge Pi adaptation with cursor's `bf0c7cd` step 2.
+`poteto-help` keeps every later Pi port of the cursor deltas (the `reframe`,
+`no-prose` and Lean `statechart` rows, the retained-Orchestrate wording, the
+three setup budgets). It drops the flow map, the phase-boundaries tree and
+every Matt row, and again says only `setup-pstack` loads from the user's
+words. The Prototype playbook has its own steps back (its pre-merge text,
+unchanged upstream since). The Matt routing added to `bug-fix`, `reflect`,
+`technical-writing`, `authoring-a-skill`, `opening-a-pr` and the hub's
+availability paragraph is removed. `technical-writing` is a byte copy of mimir
+again. Each entry's `explanation` records the removal.
 
 ## Wave 1: moved role and package files
 
@@ -642,18 +236,19 @@ and `unslop`, `technical-writing`, `no-comments`, `teach`, `bro` and
 `poteto-help` (W3-B, `w3-b.json`). Those rows are `shipped` in
 `docs/skill-inventory.json`, so 37 rows ship in total. Of the 39 Wave 3 files,
 22 are copied byte-for-byte from mimir and 17 are adapted, each with one primary
-source and an explanation in its fixture. `tdd` and `teach` have since moved to
-`skills/merged/` (issue #36, see **Merged skills**); the rows below mark them.
+source and an explanation in its fixture. `tdd`, `teach` and `poteto-help`
+moved to `skills/merged/` in #36 and #37 and back to `skills/pstack/` under
+ADR-0005.
 
 | Destination | Primary source | Status |
-| `skills/pstack/principle-*/SKILL.md`, `correct` (`tdd` moved to `skills/merged/tdd`, #36) | mimir file of the same name | 18 copied; 7 principles adapted for skill-relative paths, full principle names or a planned W4 reference |
+| `skills/pstack/principle-*/SKILL.md`, `correct`, `tdd` | mimir file of the same name | 18 copied; 7 principles adapted for skill-relative paths, full principle names or a planned W4 reference |
 | `skills/pstack/{benchmark-checklist,blast-radius}/SKILL.md`, `skills/pstack/typescript-best-practices/**` | mimir | adapted (paths, names, planned W4 interim rules; `paths:` frontmatter dropped; the boundary row follows the Cursor blob, and `references/patterns.md` is aligned to that row) |
 | `skills/pstack/{unslop,technical-writing,bro}/SKILL.md` | mimir | copied |
-| `skills/pstack/no-comments/SKILL.md` (`teach` moved to `skills/merged/teach`, #36) | mimir, Cursor as context | adapted |
+| `skills/pstack/{no-comments,teach}/SKILL.md` | mimir, Cursor as context | adapted |
 | `skills/pstack/no-comments/references/comment-sicko.md` | mimir `../agents/comment-sicko.md` at `f07dd981f62c9c994a5d043ede67d6c63c721454` | adapted: frontmatter dropped, made a comment editor, planned W4 interim rule |
-| `skills/pstack/poteto-help/**` (3 files; moved to `skills/merged/poteto-help`, #37) | Cursor `poteto-help/` at `ccb5507cec1546dc88135c1139c811e6c59115ba` | adapted, re-authored for Pi from Cursor's structure |
+| `skills/pstack/poteto-help/**` (3 files) | Cursor `poteto-help/` at `ccb5507cec1546dc88135c1139c811e6c59115ba` | adapted, re-authored for Pi from Cursor's structure |
 
-`skills/pstack/poteto-help/SKILL.md` (now `skills/merged/poteto-help/SKILL.md`) adapts the one-time setup nudge that landed in
+`skills/pstack/poteto-help/SKILL.md` adapts the one-time setup nudge that landed in
 cursor/plugins `1e56b2913469f05101e4ffd4d437c2e6fd2c1b8d` (PR #509) and is now
 in the pin. The fixture records the Cursor blob at
 `ccb5507cec1546dc88135c1139c811e6c59115ba`. The nudge asks once, when the
@@ -1063,15 +658,15 @@ Hand-ported substance:
 - `skills/pstack/sharpen/SKILL.md`: adapted tip. The rewritten prompt asks the
   agent to prototype experiment-settleable choices and leave product or
   preference choices open.
-- `skills/merged/teach/SKILL.md`: merged tip from cursor `teach/SKILL.md`.
-  Explain mode step 2 drops the "keep why narrow by default" clause; Workspace
-  mode and Pi path wording stay.
+- `skills/merged/teach/SKILL.md` (now `skills/pstack/teach/SKILL.md`, ADR-0005):
+  merged tip from cursor `teach/SKILL.md`. Explain mode step 2 drops the "keep
+  why narrow by default" clause.
 - `skills/pstack/statechart/scripts/backends/mermaid.ts`: shipped byte copy of
   the tip (nested start-edge drawing).
 - `skills/pstack/statechart/scripts/run.ts`: ported the tip's clearer SANY
   error extraction onto the pack's `tla-ts` runner. No Java, mise, or
   `tla2tools.jar` path returned.
-- `skills/pstack/setup-pstack/SKILL.md` and `skills/merged/poteto-help/SKILL.md`:
+- `skills/pstack/setup-pstack/SKILL.md` and `skills/pstack/poteto-help/SKILL.md`:
   primary destinations. Cursor tip was Cursor-rule default models and a
   Claude Code caveat line; Pi adaptations already cover the category model
   flow, so no body port. Source hashes moved with the pin.
