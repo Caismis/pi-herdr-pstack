@@ -10,6 +10,7 @@ import {
 	loadSkillsFromDir,
 } from "@earendil-works/pi-coding-agent";
 import { lexer, type Tokens, walkTokens } from "marked";
+import { assertContract, type Rule } from "./helpers/contract.ts";
 
 const PACK_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path: string) => readFileSync(join(PACK_ROOT, path), "utf8");
@@ -2331,5 +2332,269 @@ describe("methodology provenance", () => {
 		}
 		for (const dir of ["skill-provenance", "forward-references"])
 			assert.ok(read("docs/provenance.md").includes(`test/fixtures/${dir}/`));
+	});
+});
+
+// Content contracts for pstack's tdd, teach and the Prototype playbook, ported
+// from the removed merged and overlap suites (ADR-0005) and repointed at the
+// pstack text. They pin wording; they are not evidence that a live model
+// follows it.
+/** Wording no pstack skill may carry, with a sample that trips it. */
+const PSTACK_FORBIDDEN: Array<[...Rule, sample: string]> = [
+	[
+		"a Skill tool call (Pi has no Skill tool)",
+		/Skill tool/i,
+		'Call the Skill tool with "how".',
+	],
+	[
+		"a Claude or Codex surface",
+		/\bClaude Code\b|\bCodex\b|openai\.yaml/,
+		"Run this in Claude Code.",
+	],
+	[
+		"a bare slash command (Pi uses /skill:<name>)",
+		/(?<![\w:/.`*-])\/(?:tdd|teach|how|why|unslop|prototype)\b/,
+		"Ask the user to run /tdd.",
+	],
+	["sub-agent wording", /sub-agent/i, "Start a sub-agent."],
+	[
+		"a relative Markdown link",
+		/\]\((?!https:\/\/)[^)]+\)/,
+		"See [tests](tests.md).",
+	],
+];
+
+const TDD_RULES: Rule[] = [
+	["the name tdd", /^---\s+name: tdd\s+description:/],
+	[
+		"explicit-only invocation",
+		/^---[^]*?\bdisable-model-invocation: true\s+---/,
+	],
+	[
+		"the description's skip conditions",
+		/Skip when the test path is unclear, expensive, integration-heavy, or not requested\./,
+	],
+	[
+		"the description's explicit or cheap-target trigger",
+		/Use only when the user explicitly asks for TDD[^"]*OR when the bug has an obvious cheap local test target\./,
+	],
+	[
+		"the use gate: a clear, cheap test path before production code",
+		/When fixing a bug with a clear, cheap test path, make the broken behavior executable before changing production code\./,
+	],
+	[
+		"do not force an impractical test",
+		/Do not force a test when it would be impractical\./,
+	],
+	[
+		"the list of impractical cases",
+		/broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn/,
+	],
+	[
+		"falling back to the closest useful verification",
+		/skip adding a new test and use the closest useful verification instead\./,
+	],
+	[
+		"no new test over a bad test",
+		/Prefer no new test over a bad test\. A bad test is one that mostly tests mocks, encodes current implementation details/,
+	],
+	[
+		"the closest executable check when a failing test is impractical",
+		/## If a Failing Test Is Impractical Use the closest executable regression check instead: a targeted script, manual reproduction command, browser automation/,
+	],
+	[
+		"writing the failing test first",
+		/\*\*Write the failing test first\.\*\* Add the smallest focused test that would have caught the bug\./,
+	],
+	[
+		"running the new test before fixing and confirming the reason",
+		/\*\*Run the new test before fixing\.\*\* Confirm it fails for the intended reason\./,
+	],
+	[
+		"the smallest production fix",
+		/\*\*Fix the bug\.\*\* Make the smallest production change that satisfies the intended behavior/,
+	],
+	[
+		"rerunning the regression test after the fix",
+		/\*\*Rerun the regression test\.\*\* Confirm the test now passes\./,
+	],
+	[
+		"not changing tests to match a wrong implementation",
+		/Do not change tests merely to match a wrong implementation\./,
+	],
+	[
+		"not weakening existing assertions",
+		/Do not weaken existing assertions unless the expected behavior has genuinely changed and the reason is clear\./,
+	],
+	[
+		"keeping the regression test focused",
+		/Keep the regression test focused on the bug\. Avoid broad fixture churn or unrelated coverage expansion\./,
+	],
+	[
+		"making a flaky test deterministic",
+		/If the bug is flaky, make the test deterministic where possible/,
+	],
+	[
+		"landing the focused test before sibling coverage",
+		/first land the focused regression path, then consider additional sibling coverage/,
+	],
+	[
+		"the evidence report: the failing-before test and its failure",
+		/Name the failing-before test or executable check and the failure it produced\./,
+	],
+	[
+		"the evidence report: the passing-after run",
+		/Name the passing-after test run and any nearby validation performed\./,
+	],
+	[
+		"the evidence report: why failing-before evidence is missing",
+		/If failing-before evidence could not be demonstrated, state why and describe the closest regression check used instead\./,
+	],
+];
+
+const TEACH_RULES: Rule[] = [
+	["the name teach", /^---\s+name: teach\s+description:/],
+	[
+		"explicit-only invocation",
+		/^---[^]*?\bdisable-model-invocation: true\b[^]*?---/,
+	],
+	[
+		"the description's explain triggers",
+		/'teach me this', 'help me really understand X', 'explain this change or subsystem to me'/,
+	],
+	[
+		"the goal: the person understands, nothing changes",
+		/The goal is that they understand it, not that you change anything\./,
+	],
+	[
+		"running how and why as real skill invocations",
+		/then run `how` for how it works and `why` for why it's that way\. Those are real skill invocations that do their own digging\./,
+	],
+	[
+		"keeping why's confidence language",
+		/Keep `why`'s confidence language intact \(its hedges are findings, not style\)\./,
+	],
+	[
+		"running how and why in parallel and matching size to the question",
+		/Run them in parallel and combine the results\. Match the size to the question\. Run both for a subsystem, maybe one is enough for a small change\./,
+	],
+	[
+		"starting with a plain definition",
+		/Start with a plain definition\. Name the thing and say what it is in general terms/,
+	],
+	[
+		"the smallest complete answer first",
+		/Give the smallest complete answer first, a sentence or two, not a dense paragraph, then stop\./,
+	],
+	[
+		"no quizzes and no pacing theater",
+		/No quizzes\. No pacing theater\. Don't print "Pause"/,
+	],
+	[
+		"one-shot delivery with no live human",
+		/Running one-shot with no live human, deliver it cleanly and put any offer to go deeper at the end\./,
+	],
+	[
+		"diagrams built up one part at a time",
+		/do not draw one diagram with all of them at once\. Draw a short series instead, where each diagram redraws the last and adds a single part/,
+	],
+	[
+		"an image tool only when the session exposes one",
+		/use an image-generation tool only if your session actually exposes one/,
+	],
+	[
+		"announcing the mermaid or ASCII fallback",
+		/draw it as a mermaid or ASCII diagram and say that no image tool was available/,
+	],
+	[
+		"every response through unslop",
+		/Write every response through the \*\*unslop\*\* skill/,
+	],
+	[
+		"the density target and no em dashes",
+		/Be tight, not terse\.[^]*No em dashes\./,
+	],
+	[
+		"the reply being the explanation itself",
+		/\*\*Reply:\*\* the explanation itself, never a report about what you did or delivered\./,
+	],
+];
+
+const PROTOTYPE_PLAYBOOK_RULES: Rule[] = [
+	["the playbook's title", /^### Prototype /],
+	[
+		"owning the decision, not the code",
+		/\*\*You own the design decision, not the code\. The prototype is a throwaway instrument\. The real build follows Feature\.\*\*/,
+	],
+	[
+		"the empirical fork in the decision's scope",
+		/or for an empirical fork which behavior, timing, or approach\./,
+	],
+	[
+		"no decision, no prototype",
+		/No decision means no prototype\. Route to Feature\./,
+	],
+	[
+		"references from session search tools, or saying why not",
+		/Search for prior art with the search tools the session provides.*Skip when the direction is set, or when no search tool is available, and say which\./,
+	],
+	[
+		"throwaway in an isolated scratch directory, out of commits",
+		/Build throwaway in an isolated scratch directory, separate from production source and out of commits unless the user asks to keep it\./,
+	],
+	[
+		"the smallest script for a behavioral or timing decision",
+		/For a behavioral or timing decision, the smallest script that exercises the question\./,
+	],
+	[
+		"no installs into the user's project",
+		/No production framework, no tests, no abstractions, and no dependency installs into the user's project\./,
+	],
+	[
+		"one labeled switcher for alternatives",
+		/build them behind one switcher \(buttons or a keypress\), each variant labeled\./,
+	],
+	[
+		"verifying a visual decision with session tooling, or saying it is unverified",
+		/screenshot each variant and drive the interaction with the browser or screenshot tooling the session provides\. If none is available, say the visual comparison is unverified rather than describing renders you did not see\./,
+	],
+	[
+		"observation as the test",
+		/observe the thing you are deciding by logging the timing, printing the output, or watching the render\. The observation is the test here, not an assertion\./,
+	],
+	[
+		"the handoff to Feature",
+		/Hand the chosen direction to Feature \(`playbooks\/feature\.md`\) for the real build/,
+	],
+	[
+		"the reply's evidence for both kinds of decision",
+		/the evidence \(screenshots for a visual decision, the observed output or timing for a behavioral one\)/,
+	],
+	["throwaway said plainly", /Say plainly that the prototype is throwaway\./],
+];
+
+describe("pstack tdd, teach and Prototype content contracts (not behavior proof)", () => {
+	it("tdd keeps its fallback and evidence rules", () => {
+		assertContract(
+			read("skills/pstack/tdd/SKILL.md"),
+			TDD_RULES,
+			PSTACK_FORBIDDEN,
+		);
+	});
+
+	it("teach keeps its explanation method", () => {
+		assertContract(
+			read("skills/pstack/teach/SKILL.md"),
+			TEACH_RULES,
+			PSTACK_FORBIDDEN,
+		);
+	});
+
+	it("the Prototype playbook keeps its own empirical procedure", () => {
+		assertContract(
+			read("skills/pstack/poteto-mode/playbooks/prototype.md"),
+			PROTOTYPE_PLAYBOOK_RULES,
+			PSTACK_FORBIDDEN,
+		);
 	});
 });

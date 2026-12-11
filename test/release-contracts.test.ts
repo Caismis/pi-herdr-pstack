@@ -209,6 +209,15 @@ describe("poteto-mode's availability paragraph (C3)", () => {
 		assert.equal(new Set(SKILLS.map(({ name }) => name)).size, SKILLS.length);
 	});
 
+	it("sends skill-choice questions to poteto-help", () => {
+		assert.ok(
+			hub.includes(
+				"When the user asks which skill or playbook fits a task, point them to `/skill:poteto-help`.",
+			),
+		);
+		assert.doesNotMatch(hub, /Matt Pocock/);
+	});
+
 	it("poteto-help states the same count", () => {
 		assert.equal(
 			Number(
@@ -226,19 +235,34 @@ describe("release docs describe 1.1.0 without drifting counts (C7)", () => {
 		const doc = flat("docs/compatibility.md");
 		assert.match(
 			doc,
-			/^# Compatibility Status: pi-herdr-pstack `1\.1\.0`, on pi-herdr-agents `>=3\.10\.0`/,
+			/^# Compatibility Status: pi-herdr-pstack `1\.1\.0`, on pi-herdr-agents `>=3\.10\.0`: pstack's skills, Matt Pocock's skills and the skills merged from both, with poteto-mode's playbooks\. On the development branch after 1\.1\.0 \(unreleased\), the pack ships pstack's skills only/,
 		);
-		const current = doc.slice(
+		const unreleased = doc.slice(
+			doc.indexOf(
+				"On the development branch after 1.1.0 (unreleased), a commit must pass",
+			),
+			doc.indexOf("For 1.1.0,"),
+		);
+		const released = doc.slice(
 			doc.indexOf("For 1.1.0,"),
 			doc.indexOf("For 1.0.0,"),
 		);
-		assert.ok(current.length > 0);
+		assert.ok(unreleased.length > 0);
+		assert.ok(released.length > 0);
 		for (const phrase of [
+			"(`PSTACK_CURSOR_SOURCE`, `PSTACK_MIMIR_SOURCE`) and `PI_HERDR_AGENTS_SOURCE`",
 			"the run's exact pass and skip counts belong in the release record, not in this file.",
 			"None of this shows that a live model follows the skills",
 		])
-			assert.ok(current.includes(phrase), phrase);
-		assert.doesNotMatch(current, /\b\d{2,} (?:tests|pass|skipped)\b/);
+			assert.ok(unreleased.includes(phrase), phrase);
+		assert.doesNotMatch(unreleased, /PSTACK_MATTPOCOCK_SOURCE/);
+		assert.ok(
+			released.includes(
+				"`PSTACK_MATTPOCOCK_SOURCE` set as well, since that release still shipped Matt Pocock's skills.",
+			),
+		);
+		for (const section of [unreleased, released])
+			assert.doesNotMatch(section, /\b\d{2,} (?:tests|pass|skipped)\b/);
 		assert.doesNotMatch(
 			doc,
 			/\b20[57] (?:tests|with)\b|all 207|unreleased #35/,

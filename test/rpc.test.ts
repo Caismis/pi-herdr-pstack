@@ -85,6 +85,49 @@ describe("installed pack without pi-herdr-agents", () => {
 	});
 });
 
+describe("explicit-only pstack skills in a real Pi", () => {
+	const EXPLICIT = ["tdd", "teach"];
+	const skillPath = (name: string) =>
+		join(PACK_ROOT, "skills/pstack", name, "SKILL.md");
+
+	it("lists /skill:tdd and /skill:teach once each, expands them, and keeps them out of the model's list", async () => {
+		const pi = new IsolatedPi({ packages: [PACK_ROOT] });
+		try {
+			const listed = await commands(pi);
+			for (const name of EXPLICIT)
+				assert.deepEqual(
+					listed
+						.filter((command) => command.name === `skill:${name}`)
+						.map(({ path }) => path),
+					[skillPath(name)],
+					name,
+				);
+			assert.equal(pi.stderr, "");
+
+			for (const name of EXPLICIT) {
+				await pi.prompt(`/skill:${name} the scratch request`);
+				const request = pi.requests().at(-1);
+				assert.ok(request, name);
+				assert.doesNotMatch(
+					request.systemPrompt,
+					new RegExp(`<name>${name}</name>`),
+				);
+				const body = readFileSync(skillPath(name), "utf8")
+					.replace(/^---\n[\s\S]*?\n---\n/, "")
+					.trim();
+				assert.equal(
+					request.user,
+					`<skill name="${name}" location="${skillPath(name)}">\nReferences are relative to ${join(PACK_ROOT, "skills/pstack", name)}.\n\n${body}\n</skill>\n\nthe scratch request`,
+					name,
+				);
+			}
+			assert.equal(pi.stderr, "");
+		} finally {
+			await pi.close();
+		}
+	});
+});
+
 const hostRoot = HOST_ROOT;
 const legacyHostRoot = configuredHostRoot("PI_HERDR_AGENTS_LEGACY_HOST");
 const rolesPack = process.env.PI_HERDR_ROLES_PACK
