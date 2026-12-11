@@ -11,7 +11,7 @@ const PACK_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path: string) => readFileSync(join(PACK_ROOT, path), "utf8");
 const flat = (path: string) => read(path).replace(/\s+/g, " ");
 
-/** retro's header-cwd rule, extended to grepping and delegating (S3). */
+/** The header-cwd rule, applied before grepping, reading or delegating (S3). */
 const HEADER_RULE =
 	"Before grepping, reading or delegating an earlier session file, read only its first line, the session header, and check that its `cwd` is exactly this working directory: a session directory's encoded name can collide with another project's, and a directory can be shared. Skip any session whose header names another directory, or has none, without reading further. A child brief lists only the files that passed and tells the child to repeat this check before it greps or reads one.";
 
@@ -48,17 +48,6 @@ describe("session mining checks each session header's cwd first (S3)", () => {
 		assert.ok(
 			recall.indexOf(HEADER_RULE) < recall.indexOf("3. Fan out across"),
 		);
-	});
-
-	it("matches retro's wording for the header check itself", () => {
-		const retro = flat("skills/mattpocock/retro/SKILL.md");
-		for (const phrase of [
-			"read only its first line, the session header, and check that its `cwd` is exactly this working directory: a session directory's encoded name can collide with another project's, and a directory can be shared.",
-			"Skip any session whose header names another directory, or has none, without reading further.",
-		]) {
-			assert.ok(retro.includes(phrase), phrase);
-			assert.ok(HEADER_RULE.includes(phrase), phrase);
-		}
 	});
 });
 
@@ -117,44 +106,32 @@ const SKILLS = readdirSync(join(PACK_ROOT, "skills")).flatMap((folder) =>
 );
 const frontmatter = (path: string) =>
 	/^---\n([\s\S]*?)\n---\n/.exec(read(path))?.[1] ?? "";
-/** Backticked names in the "can also load from ... words" sentence. */
-const listedInvocable = (text: string) =>
-	[
-		...(
-			/These can also load from (?:your|the user's) words: (.*?)\./.exec(
-				text,
-			)?.[1] ?? ""
-		).matchAll(/`([a-z0-9-]+)`/g),
-	]
-		.map(([, name]) => name)
-		.toSorted();
-
-describe("README and poteto-help list the model-invocable skills (C2)", () => {
+describe("README and poteto-help say only setup-pstack loads from the user's words (C2)", () => {
 	const invocable = SKILLS.filter(
 		({ path }) => !/^disable-model-invocation: true$/m.test(frontmatter(path)),
 	)
 		.map(({ name }) => name)
 		.toSorted();
 
-	it("derives a non-trivial list from the frontmatter", () => {
-		assert.ok(invocable.includes("setup-pstack"));
-		assert.ok(invocable.length > 1);
+	it("derives the list from the frontmatter: setup-pstack alone", () => {
+		assert.deepEqual(invocable, ["setup-pstack"]);
 	});
 
-	it("README names exactly that list and no longer claims setup-pstack is the only one", () => {
-		const readme = flat("README.md");
-		assert.deepEqual(listedInvocable(readme), invocable);
-		assert.doesNotMatch(
-			readme,
-			/All skills except `setup-pstack` are explicit-only/,
+	it("README says every other skill is explicit-only", () => {
+		assert.ok(
+			flat("README.md").includes(
+				"All skills except `setup-pstack` are explicit-only: they load through `/skill:<name>` or when `poteto-mode` reads them for a step.",
+			),
 		);
 	});
 
-	it("poteto-help names the same list", () => {
-		assert.deepEqual(
-			listedInvocable(flat("skills/merged/poteto-help/SKILL.md")),
-			invocable,
-		);
+	it("poteto-help says the same, in its setup section and its troubleshooting row", () => {
+		const help = flat("skills/pstack/poteto-help/SKILL.md");
+		for (const phrase of [
+			"Every skill except `setup-pstack` is explicit-only. It loads when the user types `/skill:<name>` or when poteto-mode reads it for a step. Only `setup-pstack` can load from the user's words.",
+			"| A skill didn't load on its own | Only `setup-pstack` loads from the user's words.",
+		])
+			assert.ok(help.includes(phrase), phrase);
 	});
 });
 
@@ -177,7 +154,7 @@ describe("upgrading from 0.6.0 (C1)", () => {
 			"`/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-herdr-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]`",
 			"`/setup-pstack init ...` now refuses and points here.",
 			"On a pi-herdr-agents older than 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes",
-			"Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`). Their names are unchanged",
+			"Skills moved into `skills/pstack/`. Their names are unchanged",
 		])
 			assert.ok(section.includes(phrase), phrase);
 	});
@@ -226,116 +203,20 @@ describe("poteto-mode's availability paragraph (C3)", () => {
 
 	it("counts the skills in the tree", () => {
 		assert.equal(
-			Number(
-				/ships the full inventory: all (\d+) skills in this package/.exec(
-					hub,
-				)?.[1],
-			),
+			Number(/ships the full inventory: all (\d+) skills,/.exec(hub)?.[1]),
 			SKILLS.length,
 		);
 		assert.equal(new Set(SKILLS.map(({ name }) => name)).size, SKILLS.length);
 	});
 
-	it("sends skill-choice questions to poteto-help without routing Matt's flows through the playbooks", () => {
-		assert.ok(
-			hub.includes(
-				"Matt Pocock's flows are a separate methodology, not playbooks: when the user asks which skill or flow fits a task, point them to `/skill:poteto-help`, and don't route one of Matt's flows through the playbooks below.",
-			),
-		);
-		const router = hub.slice(hub.indexOf("## Playbooks"));
-		for (const flow of [
-			"/skill:to-tickets",
-			"/skill:implement-spec",
-			"/skill:wayfinder",
-		])
-			assert.equal(router.includes(flow), false, flow);
-	});
-});
-
-describe("the pr skill and the Opening a PR playbook don't compete for PR bodies (C4)", () => {
-	it("the playbook's sections govern PR bodies unless the user invoked /skill:pr", () => {
-		assert.ok(
-			flat("skills/pstack/poteto-mode/playbooks/opening-a-pr.md").includes(
-				"Use these sections in order. Drop a section when it has nothing to say. These sections govern every PR body this playbook writes, even when the `pr` skill is installed; use the `pr` skill's template instead only when the user invoked `/skill:pr` for this PR.",
-			),
-		);
-	});
-
-	it("pr's description no longer fires on every PR body", () => {
-		const description = /^description: (.*)$/m.exec(
-			frontmatter("skills/mattpocock/pr/SKILL.md"),
-		)?.[1];
+	it("poteto-help states the same count", () => {
 		assert.equal(
-			description,
-			'"Use when writing a PR body in this format (a visual summary, before-and-after evidence and merge danger): when the user invokes /skill:pr or asks for it. Not for a PR body whose format another workflow sets, such as poteto-mode\'s Opening a PR playbook."',
-		);
-		// Still model-invocable, as upstream has it, with upstream's body.
-		assert.doesNotMatch(
-			frontmatter("skills/mattpocock/pr/SKILL.md"),
-			/disable-model-invocation/,
-		);
-		assert.ok(
-			read("skills/mattpocock/pr/SKILL.md").includes(
-				"Use this template for writing the PR body:",
+			Number(
+				/ships the full inventory: all (\d+) skills in the tables below/.exec(
+					flat("skills/pstack/poteto-help/SKILL.md"),
+				)?.[1],
 			),
-		);
-	});
-});
-
-describe("the local-markdown tracker and to-tickets agree on ticket lines (C6)", () => {
-	const local = read("skills/mattpocock/setup-repo/issue-tracker-local.md");
-	const tickets = read("skills/mattpocock/to-tickets/SKILL.md");
-	const template =
-		/<local-ticket-template>\n([\s\S]*?)\n<\/local-ticket-template>/.exec(
-			tickets,
-		)?.[1] ?? "";
-
-	it("the tracker defines the Status, Blocked by and Close formats", () => {
-		for (const phrase of [
-			"Triage state is recorded as a `Status:` line near the top of each issue file",
-			"Blocking edges are a `Blocked by: NN, NN` line under the `Status:` line, listing the numbers of the issue files in the same `issues/` directory that gate this one (`Blocked by: none` when nothing does).",
-			"- **Close**: set the `Status:` line to `resolved` (a ticket triage rejected keeps `Status: wontfix`), then append a one-line resolution note under `## Comments`",
-		])
-			assert.ok(local.includes(phrase), phrase);
-	});
-
-	it("to-tickets' local template emits those lines right under the heading", () => {
-		const lines = template.trim().split("\n");
-		assert.match(lines[0], /^# <NN>: <Ticket title>$/);
-		assert.equal(lines[1], "");
-		assert.equal(lines[2], "Status: ready-for-agent");
-		assert.equal(lines[3], "Blocked by: NN, NN");
-		// The role string is one triage-labels.md maps.
-		assert.ok(
-			read("skills/mattpocock/setup-repo/triage-labels.md").includes(
-				"`ready-for-agent`",
-			),
-		);
-		// Same line shapes as the tracker doc, and no bold variants left.
-		assert.ok(local.includes("`Blocked by: NN, NN`"));
-		assert.ok(local.includes("`Status:`"));
-		assert.doesNotMatch(template, /\*\*(?:Status|Blocked by):\*\*/);
-		assert.ok(
-			flat("skills/mattpocock/to-tickets/SKILL.md").includes(
-				"Each file's `Blocked by:` line lists the numbers it depends on, or `none`, in the tracker doc's format.",
-			),
-		);
-	});
-
-	it("every tracker template has a Close convention that implement-spec and triage defer to", () => {
-		for (const name of ["github", "gitlab", "local"])
-			assert.match(
-				read(`skills/mattpocock/setup-repo/issue-tracker-${name}.md`),
-				/^- \*\*Close\*\*: /m,
-				name,
-			);
-		assert.ok(
-			flat("skills/mattpocock/implement-spec/SKILL.md").includes(
-				"resolve each ticket the way the issue tracker closes work",
-			),
-		);
-		assert.ok(
-			flat("skills/mattpocock/triage/SKILL.md").includes("close the issue"),
+			SKILLS.length,
 		);
 	});
 });
@@ -377,10 +258,14 @@ describe("release docs describe 1.1.0 without drifting counts (C7)", () => {
 });
 
 describe("package description (C8)", () => {
-	it("mentions Matt Pocock's skills", () => {
+	it("describes the pstack-only pack", () => {
 		const { description } = JSON.parse(read("package.json")) as {
 			description: string;
 		};
-		assert.match(description, /Matt Pocock's skills/);
+		assert.equal(
+			description,
+			"pstack methodology pack for pi-herdr-agents: poteto-mode, setup-pstack and the pstack skills",
+		);
+		assert.doesNotMatch(description, /Matt Pocock/);
 	});
 });

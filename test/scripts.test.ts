@@ -325,24 +325,24 @@ describe("move-skills.mjs", () => {
 
 	it("rewrites links into and out of a skill moved to another folder", () => {
 		const root = repository("cross-folder");
-		const result = move(root, "skills/merged", "b");
+		const result = move(root, "skills/other", "b");
 		assert.equal(result.status, 0, result.stderr);
 		assert.match(result.stdout, /rewrote 5 link\(s\) in 3 file\(s\)/);
 		assert.equal(
 			text(root, "skills/a/SKILL.md"),
-			"Read `../merged/b/SKILL.md` and `../merged/b/references/r.md`.\n",
+			"Read `../other/b/SKILL.md` and `../other/b/references/r.md`.\n",
 		);
 		assert.equal(
-			text(root, "skills/merged/b/SKILL.md"),
+			text(root, "skills/other/b/SKILL.md"),
 			"See `../../a/references/r.md`, then `../../c/SKILL.md`.\n",
 		);
 		assert.equal(
-			text(root, "skills/merged/b/references/r.md"),
+			text(root, "skills/other/b/references/r.md"),
 			"Own file: `references/r.md`.\n",
 		);
 		assert.equal(
 			text(root, "skills/c/SKILL.md"),
-			"Prompt in ../merged/b/SKILL.md, verbatim.\n",
+			"Prompt in ../other/b/SKILL.md, verbatim.\n",
 		);
 		assert.equal(
 			text(root, "skills/a/references/r.md"),
@@ -350,7 +350,7 @@ describe("move-skills.mjs", () => {
 		);
 		assert.match(
 			git(root, "status", "--short").stdout,
-			/^R {2}skills\/b\/references\/r\.md -> skills\/merged\/b\/references\/r\.md$/m,
+			/^R {2}skills\/b\/references\/r\.md -> skills\/other\/b\/references\/r\.md$/m,
 		);
 	});
 

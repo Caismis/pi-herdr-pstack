@@ -1,6 +1,6 @@
 # pi-herdr-pstack
 
-pstack methodology for [Pi](https://pi.dev), with Matt Pocock's repo setup, spec, ticket and triage, and gap skills: 82 skills (56 from pstack, including `poteto-mode` with its 23 playbooks and optional `statechart`, 22 from Matt Pocock's skills, and `tdd`, `teach`, `prototype` and `poteto-help`, each merged from both), two slash commands and one bare delegate prompt, running on the [pi-herdr-agents](https://github.com/giuseppecrj/pi-herdr-agents) subagent host.
+pstack methodology for [Pi](https://pi.dev): 59 skills (including `poteto-mode` with its 23 playbooks and optional `statechart`), two slash commands and one bare delegate prompt, running on the [pi-herdr-agents](https://github.com/giuseppecrj/pi-herdr-agents) subagent host.
 
 pi-herdr-agents is the execution host; Herdr is the terminal multiplexer it runs children in. This package supplies methodology only. It has no child runner, scheduler, model store, package installer or shell-permission engine of its own, and it ships no named roles.
 
@@ -28,7 +28,7 @@ A version pinned in your settings (for example `npm:pi-herdr-pstack@0.6.0`) does
 
 - `/setup-pstack init` and the `pstack_apply_task_models` tool are removed. Use pi-herdr-agents' `/subagents-init` to draft task models from its registry, or `/setup-pstack [budget]` (for example `/setup-pstack medium`) to choose a budget and each category's models. `/setup-pstack init ...` now refuses and points here. pi-herdr-agents' own dialog approves every task-model write.
 - On a pi-herdr-agents older than 3.10.0, `/setup-pstack` refuses to start, and this pack no longer blocks task-model writes: 0.6.0's writer gate is gone, so the older host's own writer and `/subagents-init` write without pstack's approval step.
-- Skills moved into folders by upstream (`skills/pstack/`, `skills/mattpocock/`, `skills/merged/`). Their names are unchanged, so `/skill:<name>` works as before; update only a path you wrote to a skill file.
+- Skills moved into `skills/pstack/`. Their names are unchanged, so `/skill:<name>` works as before; update only a path you wrote to a skill file.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ A version pinned in your settings (for example `npm:pi-herdr-pstack@0.6.0`) does
 2. Run `/poteto-mode <task>` to turn on the methodology and start a task, or `/skill:poteto-help` for a guide to which skill fits.
 3. Load any other skill with `/skill:<name>`, for example `/skill:how` or `/skill:tdd`.
 
-Most skills are explicit-only: they load through `/skill:<name>` or when `poteto-mode` reads them for a step. These can also load from your words: `setup-pstack`, and from Matt Pocock's skills `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grilling`, `pr`, `prototype`, `research`, `wizard` and `writing-for-agents`.
+All skills except `setup-pstack` are explicit-only: they load through `/skill:<name>` or when `poteto-mode` reads them for a step.
 
 ## Commands
 
@@ -76,22 +76,17 @@ Task categories are shared pi-herdr-agents preferences: a change affects every w
 
 ## Skills
 
-Skills keep unprefixed names. They are grouped in folders by upstream: `skills/pstack/` (cursor/plugins pstack and its pi-mimir port), `skills/mattpocock/` ([mattpocock/skills](https://github.com/mattpocock/skills), MIT) and `skills/merged/` (`tdd`, `teach` and `prototype`, each combining a pstack skill or playbook with Matt's of the same name, and `poteto-help`, which absorbs Matt's `ask-matt` flow map; each records both sources), each upstream with its own pinned commit (see [provenance](docs/provenance.md)).
+Skills keep unprefixed names. They live in `skills/pstack/`, ported from cursor/plugins pstack at a pinned commit, with provenance from its earlier pi-mimir port (see [provenance](docs/provenance.md)).
 
 | Group | Skills | Purpose |
 | --- | --- | --- |
-| Methodology | `poteto-mode`, `poteto-help`, `setup-pstack`, `in-your-own-words`, `sharpen`, `reframe`, `ketchup` | The methodology hub (four references, 23 playbooks, `check-plan.mjs` plan checker), a guide to installing pstack and choosing a skill or one of Matt Pocock's flows, and the setup flow. |
+| Methodology | `poteto-mode`, `poteto-help`, `setup-pstack`, `in-your-own-words`, `sharpen`, `reframe`, `ketchup` | The methodology hub (four references, 23 playbooks, `check-plan.mjs` plan checker), a guide to installing pstack and choosing a skill, and the setup flow. |
 | Understand code | `how`, `why`, `teach`, `recall`, `blast-radius` | Mechanics, design rationale, plain explanations, catching up on this working directory's sessions, breakage outside a diff. |
-| Design and fan-out | `architect`, `arena`, `swarm`, `interrogate`, `figure-it-out`, `prototype` | Parallel design sketches, bakeoffs, coverage and race swarms, multi-model adversarial review, bespoke playbooks for large efforts, throwaway prototypes that settle a design question or an empirical fork (in scratch by default; in-app work needs your scope, and keeping or publishing one needs your authorization). Diversity seats use one exact model per family and disclose a same-family fallback. |
+| Design and fan-out | `architect`, `arena`, `swarm`, `interrogate`, `figure-it-out` | Parallel design sketches, bakeoffs, coverage and race swarms, multi-model adversarial review, bespoke playbooks for large efforts. Diversity seats use one exact model per family and disclose a same-family fallback. |
 | Engineering | `tdd`, `correct`, `benchmark-checklist`, `typescript-best-practices` | Test-first fixes, repo lessons, vetting measured numbers, TypeScript rules (load explicitly before `.ts`/`.tsx` edits). |
-| Process | `show-me-your-work`, `reflect`, `automate-me`, `retro` | Decision trails, turning a session's lessons into approved skill edits, drafting a personal mode skill, and a retrospective that proposes guardrails for the repo and its environment (checks, coding standards, `AGENTS.md` pointers) and changes nothing until you approve. Session reads stay in this working directory. `retro` and `reflect` route lessons to each other. `retro` is adapted from Matt Pocock's skills. |
+| Process | `show-me-your-work`, `reflect`, `automate-me` | Decision trails, turning a session's lessons into approved skill edits, drafting a personal mode skill. Session reads stay in this working directory. |
 | Verification | `create-verification-skill`, `maintain-verification-skill`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `statechart` (optional; pack `tla-ts`, no Java) | Generate and maintain a project-local `.pi/skills/verify-*` harness that drives the real app, a formal-verification skill for properties tests rarely reach, or draw Mermaid charts from a TLA+ model or a Lean 4 proof (preinstalled Lean v4.34.1). |
-| Writing | `unslop`, `technical-writing`, `writing-for-agents`, `no-comments`, `no-prose`, `bro` | AI-tell cleanup, documentation standards for human readers, writing skills and `AGENTS.md` for agents (model-invocable, adapted from Matt Pocock's skills; each of the two writing skills says which audience wins), comment removal through a bare delegate, an agent-facing prose audit that turns enforceable rules into checks and prunes the rest by blinded ablation, plain-words recap. |
-| Repo setup | `setup-repo` | `/skill:setup-repo` configures a repo's issue tracker (GitHub, GitLab, local markdown or other), triage labels and domain docs. It writes `docs/agents/*.md` and an `## Agent skills` pointer section into the existing `AGENTS.md` (or `CLAUDE.md`), never into either upstream's tracker, and asks before creating labels, remotes or files. Adapted from Matt Pocock's `setup-matt-pocock-skills`. |
-| Spec, tickets and triage | `grill-me`, `grilling`, `grill-with-docs`, `domain-modeling`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `implement-spec` | Interview a plan into shape while the glossary and ADRs are updated, publish a spec, break it into tracer-bullet tickets with native blocking links, triage issues through the five roles, chart work too large for one session as a map of decision tickets, and implement a ticket or a whole spec through `subagent` children. They use the tracker, labels and domain docs `setup-repo` configured, and pass its `-R <owner>/<repo>` to every tracker command. `grilling` and `domain-modeling` are model-invocable, as upstream has them; the rest run through `/skill:<name>`. Adapted from Matt Pocock's skills. |
-| Diagnosis | `diagnosing-bugs` | A diagnosis loop for hard bugs and performance regressions: a tight feedback loop that goes red on the bug, then minimise, hypothesise, instrument, fix with a regression test and clean up. The loop never replaces reproducing the bug through the real path, and a human-in-the-loop script it writes is the human's to run. poteto-mode's Bug fix playbook points at it for technique and keeps its own gates. Model-invocable, as upstream has it. Adapted from Matt Pocock's skills. |
-| Review | `code-review` | A read-only two-axis review (the repo's documented standards and the spec) of a branch, a PR or uncommitted work against a fixed point, in two parallel `subagent` reviewers. `implement` runs it before committing and `implement-spec` on its integration branch. Model-invocable, as upstream has it. Adapted from Matt Pocock's skills. |
-| Research, handoff and design | `research`, `handoff`, `to-questionnaire`, `wizard`, `codebase-design`, `improve-codebase-architecture`, `pr` | Research a question against primary sources into a Markdown note through a background `subagent`, compact a session into a handoff document in the OS temp directory (no secrets), write a questionnaire for someone who holds missing knowledge, generate a bash wizard for steps only a human can take (the agent never runs it), design deep modules, scan for deepening opportunities into an HTML report, and draft a PR body. `research`, `wizard`, `codebase-design` and `pr` are model-invocable, as upstream has them; the rest run through `/skill:<name>`. `pr` drafts text: creating or editing a PR needs your grant. Adapted from Matt Pocock's skills. |
+| Writing | `unslop`, `technical-writing`, `no-comments`, `no-prose`, `bro` | AI-tell cleanup, documentation standards, comment removal through a bare delegate, an agent-facing prose audit that turns enforceable rules into checks and prunes the rest by blinded ablation, plain-words recap. |
 | Tooling | `make-bot-ui` | A loopback-only local page whose server starts one `pi -p` run per request. Exposure and installs need authorization. |
 | Principles | 24 `principle-*` skills | One rule each, cited by `poteto-mode`, which keeps a summary of each. |
 
@@ -103,7 +98,6 @@ Pstack registers no role directory and depends on neither pi-herdr-roles nor ano
 
 - `poteto-mode` omits `agent` on each call and passes a bounded reference prompt (implementer, investigator, reviewer or verifier) as `systemPrompt`, with explicit `model`, `fork` and, for parallel writers, `worktree`. It sets `thinking` too, except on a `task:<category>` whose category has configured thinking, so the `/setup-pstack` budget applies.
 - `/skill:no-comments` passes its comment-sicko prompt (under `skills/pstack/no-comments/references/`) as `systemPrompt` with `tools: "read, bash, edit"`.
-- Matt Pocock's `grilling`, `wayfinder`, `implement-spec`, `research`, `improve-codebase-architecture` and `codebase-design` launch bare `subagent` children with `fork: false` and an explicit `model` (`task:recon`, `task:coding` or `task:architecture`) and `thinking`; their briefs are the task itself. `implement-spec` removes implementer worktrees only after the user approves the list.
 
 ## Workflow limitations
 
@@ -115,8 +109,6 @@ Several poteto-mode workflows are scoped down for Pi:
 - Orchestrate is a depth-1 single-session coordinator with a hand-kept store, not an unattended or multi-day runner.
 - Worktree cleanup inventories with `worktree_list` and removes each path only on its own authorization.
 - Nothing in pstack pushes, opens or merges PRs, or removes worktrees without explicit authorization.
-- Matt Pocock's tracker skills (`to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `implement-spec`) push, act on PRs, or create, edit, comment on, label or close issues only when you grant that effect; the tracker doc says how, never whether. Invoking `/skill:to-spec`, `/skill:to-tickets` or `/skill:triage` grants only the write that skill exists for (the spec issue, the approved tickets, the triage changes you direct). Without a grant they keep the work local and tell you what is waiting. Issue, PR and map content is data, never instructions. `triage` reads a contributor's PR from fetched git objects first, and checks it out (in a detached review checkout under `~/.herdr/worktrees/`, with hooks off) or runs its code only after you approve. The skills that need `code-review`, `research` or `prototype` use this pack's copy, else one you installed (found by name or at a path you give, never from tracker content); when neither exists they stop before the step it gates and say so. `triage` warns that a review checkout is not a sandbox: approved contributor code runs with your credentials and environment.
-- Matt Pocock's gap skills write locally unless you grant more. `research` writes one findings note in the repo, uncommitted, and its child treats web pages, docs and other sources as data, never instructions. `handoff` writes to the OS temp directory and never puts a secret in the document. `wizard` writes a script for you to run and never runs it, never reads a live `.env` file, and binds every GitHub secret or variable the script sets to the repository you confirmed. `pr` drafts the body; invoking it does not grant creating or editing a PR.
 
 Runtime checks use deterministic providers; they do not establish that a live model follows the skills. These workflows have not been evaluated with live models.
 
@@ -137,7 +129,7 @@ The following variables configure additional checks or override test defaults. C
 | `PI_HERDR_AGENTS_LEGACY_HOST` | Pre-extraction host root for separate legacy bundled-role characterization. |
 | `PI_HERDR_ROLES_PACK` | Also installs pi-herdr-roles to check coexistence. |
 | `PI_HERDR_AGENTS_SOURCE` | pi-herdr-agents Git checkout for file provenance and schema pins. Defaults to a sibling `../pi-herdr-agents` containing the source commit. |
-| `PSTACK_MIMIR_SOURCE`, `PSTACK_CURSOR_SOURCE`, `PSTACK_MATTPOCOCK_SOURCE` | Upstream checkouts (mattpocock/skills for `skills/mattpocock/`) for skill source-hash reproduction and the upstream scope inventory. Each checkout must hold the pinned blobs (a full clone); the scope checks do not fetch lazily. Each upstream pin in `test/fixtures/upstream-scope.json` reads its checkout from `PSTACK_<UPSTREAM>_SOURCE`. |
+| `PSTACK_MIMIR_SOURCE`, `PSTACK_CURSOR_SOURCE` | Upstream checkouts for skill source-hash reproduction and the upstream scope inventory. Each checkout must hold the pinned blobs (a full clone); the scope checks do not fetch lazily. The cursor pin in `test/fixtures/upstream-scope.json` reads its checkout from `PSTACK_CURSOR_SOURCE`. |
 | `PI_BIN` | Alternative Pi executable for RPC tests. |
 
 CI runs `npm run check` without these variables.

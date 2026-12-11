@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "expectedSkillCount": 82,
+  "expectedSkillCount": 59,
   "sources": {
     "mimir": {
       "repository": "https://github.com/casualjim/pi-mimir",
@@ -11,11 +11,6 @@
       "repository": "https://github.com/cursor/plugins",
       "commit": "8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b",
       "root": "pstack/skills"
-    },
-    "mattpocock": {
-      "repository": "https://github.com/mattpocock/skills",
-      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-      "root": "skills"
     }
   },
   "skills": [
@@ -113,34 +108,6 @@
       }
     },
     {
-      "name": "code-review",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/code-review/SKILL.md",
-          "engineering/code-review/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "codebase-design",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/codebase-design/DEEPENING.md",
-          "engineering/codebase-design/DESIGN-IT-TWICE.md",
-          "engineering/codebase-design/SKILL.md",
-          "engineering/codebase-design/agents/openai.yaml"
-        ]
-      }
-    },
-    {
       "name": "correct",
       "folder": "skills/pstack",
       "wave": "W3-A",
@@ -189,35 +156,6 @@
       }
     },
     {
-      "name": "diagnosing-bugs",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/diagnosing-bugs/SKILL.md",
-          "engineering/diagnosing-bugs/agents/openai.yaml",
-          "engineering/diagnosing-bugs/scripts/hitl-loop.template.sh"
-        ]
-      }
-    },
-    {
-      "name": "domain-modeling",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/domain-modeling/ADR-FORMAT.md",
-          "engineering/domain-modeling/GLOSSARY-FORMAT.md",
-          "engineering/domain-modeling/SKILL.md",
-          "engineering/domain-modeling/agents/openai.yaml"
-        ]
-      }
-    },
-    {
       "name": "figure-it-out",
       "folder": "skills/pstack",
       "wave": "W4-A",
@@ -229,58 +167,6 @@
         ],
         "cursor": [
           "figure-it-out/SKILL.md"
-        ]
-      }
-    },
-    {
-      "name": "grill-me",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "productivity/grill-me/SKILL.md",
-          "productivity/grill-me/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "grill-with-docs",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/grill-with-docs/SKILL.md",
-          "engineering/grill-with-docs/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "grilling",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "productivity/grilling/SKILL.md",
-          "productivity/grilling/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "handoff",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "productivity/handoff/SKILL.md",
-          "productivity/handoff/agents/openai.yaml"
         ]
       }
     },
@@ -298,46 +184,6 @@
         ],
         "cursor": [
           "how/SKILL.md"
-        ]
-      }
-    },
-    {
-      "name": "implement",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/implement/SKILL.md",
-          "engineering/implement/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "implement-spec",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/implement-spec/SKILL.md",
-          "engineering/implement-spec/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "improve-codebase-architecture",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/improve-codebase-architecture/HTML-REPORT.md",
-          "engineering/improve-codebase-architecture/SKILL.md",
-          "engineering/improve-codebase-architecture/agents/openai.yaml"
         ]
       }
     },
@@ -447,8 +293,8 @@
     },
     {
       "name": "poteto-help",
-      "folder": "skills/merged",
-      "wave": "V2",
+      "folder": "skills/pstack",
+      "wave": "W3-B",
       "status": "shipped",
       "primarySource": "cursor",
       "sourceFiles": {
@@ -456,11 +302,6 @@
           "poteto-help/SKILL.md",
           "poteto-help/references/prompting.md",
           "poteto-help/references/recipes.md"
-        ],
-        "mattpocock": [
-          "engineering/ask-matt/PHASE-BOUNDARIES.md",
-          "engineering/ask-matt/SKILL.md",
-          "engineering/ask-matt/agents/openai.yaml"
         ]
       }
     },
@@ -560,20 +401,6 @@
           "poteto-mode/scripts/watch-pr/watch-pr",
           "poteto-mode/scripts/worktree-audit.sh",
           "poteto-mode/worker.md"
-        ]
-      }
-    },
-    {
-      "name": "pr",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/pr/CREDITS.md",
-          "engineering/pr/SKILL.md",
-          "engineering/pr/agents/openai.yaml"
         ]
       }
     },
@@ -938,27 +765,6 @@
       }
     },
     {
-      "name": "prototype",
-      "folder": "skills/merged",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mimir": [
-          "poteto-mode/playbooks/prototype.md"
-        ],
-        "cursor": [
-          "poteto-mode/playbooks/prototype.md"
-        ],
-        "mattpocock": [
-          "engineering/prototype/LOGIC.md",
-          "engineering/prototype/SKILL.md",
-          "engineering/prototype/UI.md",
-          "engineering/prototype/agents/openai.yaml"
-        ]
-      }
-    },
-    {
       "name": "recall",
       "folder": "skills/pstack",
       "wave": "W4-B",
@@ -1005,32 +811,6 @@
       }
     },
     {
-      "name": "research",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/research/SKILL.md",
-          "engineering/research/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "retro",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/retro/SKILL.md",
-          "engineering/retro/agents/openai.yaml"
-        ]
-      }
-    },
-    {
       "name": "setup-pstack",
       "folder": "skills/pstack",
       "wave": "W2",
@@ -1039,24 +819,6 @@
       "sourceFiles": {
         "cursor": [
           "setup-pstack/SKILL.md"
-        ]
-      }
-    },
-    {
-      "name": "setup-repo",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/setup-matt-pocock-skills/SKILL.md",
-          "engineering/setup-matt-pocock-skills/agents/openai.yaml",
-          "engineering/setup-matt-pocock-skills/domain.md",
-          "engineering/setup-matt-pocock-skills/issue-tracker-github.md",
-          "engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md",
-          "engineering/setup-matt-pocock-skills/issue-tracker-local.md",
-          "engineering/setup-matt-pocock-skills/triage-labels.md"
         ]
       }
     },
@@ -1172,45 +934,31 @@
     },
     {
       "name": "tdd",
-      "folder": "skills/merged",
-      "wave": "V2",
+      "folder": "skills/pstack",
+      "wave": "W3-A",
       "status": "shipped",
-      "primarySource": "mattpocock",
+      "primarySource": "mimir",
       "sourceFiles": {
         "mimir": [
           "tdd/SKILL.md"
         ],
         "cursor": [
           "tdd/SKILL.md"
-        ],
-        "mattpocock": [
-          "engineering/tdd/SKILL.md",
-          "engineering/tdd/agents/openai.yaml",
-          "engineering/tdd/mocking.md",
-          "engineering/tdd/tests.md"
         ]
       }
     },
     {
       "name": "teach",
-      "folder": "skills/merged",
-      "wave": "V2",
+      "folder": "skills/pstack",
+      "wave": "W3-B",
       "status": "shipped",
-      "primarySource": "mattpocock",
+      "primarySource": "mimir",
       "sourceFiles": {
         "mimir": [
           "teach/SKILL.md"
         ],
         "cursor": [
           "teach/SKILL.md"
-        ],
-        "mattpocock": [
-          "productivity/teach/GLOSSARY-FORMAT.md",
-          "productivity/teach/LEARNING-RECORD-FORMAT.md",
-          "productivity/teach/MISSION-FORMAT.md",
-          "productivity/teach/RESOURCES-FORMAT.md",
-          "productivity/teach/SKILL.md",
-          "productivity/teach/agents/openai.yaml"
         ]
       }
     },
@@ -1226,60 +974,6 @@
         ],
         "cursor": [
           "technical-writing/SKILL.md"
-        ]
-      }
-    },
-    {
-      "name": "to-questionnaire",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "productivity/to-questionnaire/SKILL.md",
-          "productivity/to-questionnaire/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "to-spec",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/to-spec/SKILL.md",
-          "engineering/to-spec/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "to-tickets",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/to-tickets/SKILL.md",
-          "engineering/to-tickets/agents/openai.yaml"
-        ]
-      }
-    },
-    {
-      "name": "triage",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/triage/AGENT-BRIEF.md",
-          "engineering/triage/OUT-OF-SCOPE.md",
-          "engineering/triage/SKILL.md",
-          "engineering/triage/agents/openai.yaml"
         ]
       }
     },
@@ -1316,19 +1010,6 @@
       }
     },
     {
-      "name": "wayfinder",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/wayfinder/SKILL.md",
-          "engineering/wayfinder/agents/openai.yaml"
-        ]
-      }
-    },
-    {
       "name": "why",
       "folder": "skills/pstack",
       "wave": "W4-A",
@@ -1352,34 +1033,6 @@
         ],
         "cursor": [
           "why/SKILL.md"
-        ]
-      }
-    },
-    {
-      "name": "wizard",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "engineering/wizard/SKILL.md",
-          "engineering/wizard/agents/openai.yaml",
-          "engineering/wizard/template.sh"
-        ]
-      }
-    },
-    {
-      "name": "writing-for-agents",
-      "folder": "skills/mattpocock",
-      "wave": "V2",
-      "status": "shipped",
-      "primarySource": "mattpocock",
-      "sourceFiles": {
-        "mattpocock": [
-          "productivity/writing-for-agents/SKILL-MECHANICS.md",
-          "productivity/writing-for-agents/SKILL.md",
-          "productivity/writing-for-agents/agents/openai.yaml"
         ]
       }
     }

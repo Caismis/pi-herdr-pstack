@@ -1012,10 +1012,7 @@ describe("upstream-drift.mjs", () => {
 	});
 
 	it("syncs only the scoped upstreams by default; pi-mimir is frozen (ADR-0004)", {
-		skip:
-			!(
-				process.env.PSTACK_CURSOR_SOURCE && process.env.PSTACK_MATTPOCOCK_SOURCE
-			) && "set PSTACK_CURSOR_SOURCE and PSTACK_MATTPOCOCK_SOURCE",
+		skip: !process.env.PSTACK_CURSOR_SOURCE && "set PSTACK_CURSOR_SOURCE",
 	}, () => {
 		// No mimir checkout is needed: a default run never reads one.
 		const env = { ...process.env };
@@ -1031,8 +1028,6 @@ describe("upstream-drift.mjs", () => {
 				"json",
 				"--ref",
 				`cursor=${pins.sources.cursor.commit}`,
-				"--ref",
-				`mattpocock=${pins.sources.mattpocock.commit}`,
 			],
 			{ encoding: "utf8", env },
 		);
@@ -1041,18 +1036,14 @@ describe("upstream-drift.mjs", () => {
 			(JSON.parse(result.stdout) as Report).upstreams.map(
 				({ upstream }) => upstream,
 			),
-			["cursor", "mattpocock"],
+			["cursor"],
 		);
 	});
 
 	it("passes every real upstream at its pin when checkouts are available", {
 		skip:
-			!(
-				process.env.PSTACK_CURSOR_SOURCE &&
-				process.env.PSTACK_MATTPOCOCK_SOURCE &&
-				process.env.PSTACK_MIMIR_SOURCE
-			) &&
-			"set PSTACK_CURSOR_SOURCE, PSTACK_MATTPOCOCK_SOURCE and PSTACK_MIMIR_SOURCE",
+			!(process.env.PSTACK_CURSOR_SOURCE && process.env.PSTACK_MIMIR_SOURCE) &&
+			"set PSTACK_CURSOR_SOURCE and PSTACK_MIMIR_SOURCE",
 	}, () => {
 		const pins = JSON.parse(
 			readFileSync(join(PACK_ROOT, "docs/skill-inventory.json"), "utf8"),
@@ -1077,7 +1068,7 @@ describe("upstream-drift.mjs", () => {
 		const report = JSON.parse(result.stdout) as Report;
 		assert.deepEqual(
 			report.upstreams.map(({ upstream }) => upstream),
-			["cursor", "mattpocock", "mimir"],
+			["cursor", "mimir"],
 		);
 		for (const upstream of report.upstreams) {
 			assert.equal(upstream.drift, false, upstream.upstream);

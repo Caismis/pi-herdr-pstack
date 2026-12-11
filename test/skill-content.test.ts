@@ -19,14 +19,12 @@ const sha256 = (value: string | Buffer) =>
 const readJson = <T>(path: string): T => JSON.parse(read(path)) as T;
 /** The pstack upstream folder (ADR-0003); every inventory row is a skill in it. */
 const PSTACK = "skills/pstack";
-/** The folder for skills combining both upstreams (ADR-0003, issue #36). */
-const MERGED = "skills/merged";
 /** `skills/pstack/<name>` and `<name>` for a path inside a pstack skill. */
 const skillDirOf = (path: string) => path.split("/").slice(0, 3).join("/");
 const skillNameOf = (path: string) => path.split("/")[2];
 
-/** Every upstream the inventory pins: pstack's two sources and Matt Pocock's skills. */
-type SourceKey = "mimir" | "cursor" | "mattpocock";
+/** Every upstream the inventory pins: cursor/plugins pstack and its frozen pi-mimir port. */
+type SourceKey = "mimir" | "cursor";
 type InventoryRow = {
 	name: string;
 	/** The folder under skills/ that holds the skill (ADR-0003). */
@@ -47,7 +45,6 @@ const inventory = readJson<{
 }>("docs/skill-inventory.json");
 /** Rows of the pstack folder. */
 const pstackRows = inventory.skills.filter(({ folder }) => folder === PSTACK);
-const mergedRows = inventory.skills.filter(({ folder }) => folder === MERGED);
 /** A row's skill directory, from the folder its upstream maps to. */
 const rowDir = ({ folder, name }: InventoryRow) => `${folder}/${name}`;
 const rowOf = new Map(inventory.skills.map((row) => [row.name, row]));
@@ -94,8 +91,7 @@ type SourceUse = {
 	source: SourceKey;
 	path: string;
 	sha256: string;
-	/** merged: a second upstream combined into the file by hand (skills/merged). */
-	use: "primary" | "context" | "derived" | "merged";
+	use: "primary" | "context" | "derived";
 };
 type ProvenanceFile = {
 	path: string;
@@ -130,29 +126,6 @@ const provenanceFixtures = Object.entries(PROVENANCE_OWNERS).map(
 	}),
 );
 const provenanceFiles = provenanceFixtures.flatMap(({ files }) => files);
-/**
- * The skills/mattpocock files adapted from mattpocock/skills. They are not part
- * of the wave model above; test/mattpocock-skills.test.ts checks them against
- * the pin, and this file counts them in the shipped tree.
- */
-const MATTPOCOCK_FIXTURE = "mattpocock";
-const mattpocockProvenance = readJson<{
-	files: ProvenanceFile[];
-	planned: UnshippedSource[];
-	excluded: UnshippedSource[];
-}>(`test/fixtures/skill-provenance/${MATTPOCOCK_FIXTURE}.json`);
-/**
- * The skills/merged files (ADR-0003, issue #36): each cites every upstream it
- * combines. test/merged-skills.test.ts checks them against the pins.
- */
-const mergedProvenance = readJson<{ files: ProvenanceFile[] }>(
-	"test/fixtures/skill-provenance/merged.json",
-);
-const treeProvenance = [
-	...provenanceFiles,
-	...mattpocockProvenance.files,
-	...mergedProvenance.files,
-];
 const provenanceOf = (owner: string) => {
 	const fixture = provenanceFixtures.find((entry) => entry.owner === owner);
 	assert.ok(fixture, owner);
@@ -209,7 +182,6 @@ const ownerWaveOf = (path: string) =>
 const FAN_OUT = "skills/pstack/poteto-mode/references/fan-out.md";
 /** Runnable shebang entrypoints under skills/.../scripts and their git modes. */
 const SCRIPT_MODES: Record<string, string> = {
-	"skills/mattpocock/diagnosing-bugs/scripts/hitl-loop.template.sh": "100644",
 	"skills/pstack/poteto-mode/scripts/check-plan.mjs": "100644",
 	"skills/pstack/show-me-your-work/scripts/log.sh": "100755",
 	"skills/pstack/statechart/scripts/statechart": "100755",
@@ -481,7 +453,7 @@ function bannable(
 }
 
 const statusOf = (path: string) =>
-	treeProvenance.find((file) => file.path === path)?.status;
+	provenanceFiles.find((file) => file.path === path)?.status;
 const PLACEHOLDER = /\b(?:TODO|TBD|FIXME)\b/;
 
 type Reference = { sourcePath: string; targetPath: string; text: string };
@@ -554,42 +526,20 @@ const frontmatter = (path: string) =>
 	/^---\n([\s\S]*?)\n---\n/.exec(read(path))?.[1];
 const body = (path: string) => read(path).replace(/^---\n[\s\S]*?\n---\n/, "");
 
-/**
- * The skills Pi lists for the model: setup-pstack, and the Matt skills upstream
- * leaves model-invocable (grilling and domain-modeling, so other skills can
- * load them, and code-review, codebase-design, diagnosing-bugs, pr, research,
- * wizard and writing-for-agents), and the merged prototype, which keeps Matt's
- * model invocation. Every other skill disables model invocation.
- */
-const MODEL_INVOKED = [
-	"code-review",
-	"codebase-design",
-	"diagnosing-bugs",
-	"domain-modeling",
-	"grilling",
-	"pr",
-	"prototype",
-	"research",
-	"setup-pstack",
-	"wizard",
-	"writing-for-agents",
-];
+/** The one skill Pi lists for the model; every other skill disables model invocation. */
+const MODEL_INVOKED = ["setup-pstack"];
 
 describe("shipped skill tree", () => {
 	it("matches the canonical inventory partition and statuses", () => {
 		assert.equal(inventory.schemaVersion, 2);
 		assert.equal(inventory.skills.length, inventory.expectedSkillCount);
-		assert.equal(inventory.skills.length, 82);
-		assert.equal(pstackRows.length, 56);
-		assert.deepEqual(
-			mergedRows.map(({ name }) => name),
-			["poteto-help", "prototype", "tdd", "teach"],
-		);
+		assert.equal(inventory.skills.length, 59);
+		assert.equal(pstackRows.length, 59);
 		const count = (prefix: string) =>
 			pstackRows.filter(({ wave }) => wave.startsWith(prefix)).length;
 		assert.deepEqual(
 			["W2", "W3-A", "W3-B", "W4-A", "W4-B"].map(count),
-			[2, 28, 7, 8, 11],
+			[2, 29, 9, 8, 11],
 		);
 		for (const row of pstackRows) {
 			assert.ok(["planned", "shipped"].includes(row.status), row.name);
@@ -603,68 +553,6 @@ describe("shipped skill tree", () => {
 						`${row.name}: ${path}`,
 					);
 		}
-		// Each row names the upstream folder that holds it, and the folder's own
-		// upstream (test/upstream-scope.test.ts) is the row's primary source,
-		// except in pstack where cursor's pin and its mimir port share the folder.
-		// A merged row's folder has no pin of its own: it cites the upstreams the
-		// fixture's `merged` record lists, and its primary source is one of them.
-		const scope = readJson<{
-			merged: { folder: string; upstreams: SourceKey[] };
-			upstreams: Array<{ upstream: string; folder: string }>;
-		}>("test/fixtures/upstream-scope.json");
-		const folders = scope.upstreams;
-		assert.equal(scope.merged.folder, MERGED);
-		for (const row of inventory.skills) {
-			if (row.folder === MERGED) {
-				assert.ok(
-					scope.merged.upstreams.includes(row.primarySource),
-					`${row.name}: primary source ${row.primarySource}`,
-				);
-				for (const upstream of scope.merged.upstreams)
-					assert.ok(
-						row.sourceFiles[upstream]?.length,
-						`${row.name}: a merged skill cites ${upstream}`,
-					);
-				continue;
-			}
-			const upstreams = folders
-				.filter(({ folder }) => folder === row.folder)
-				.map(({ upstream }) => upstream);
-			assert.equal(upstreams.length, 1, `${row.name}: folder ${row.folder}`);
-			if (row.folder !== PSTACK)
-				assert.equal(row.primarySource, upstreams[0], row.name);
-			for (const source of Object.keys(row.sourceFiles))
-				assert.ok(source in inventory.sources, `${row.name}: ${source}`);
-		}
-		assert.deepEqual(
-			inventory.skills
-				.filter(({ folder }) => folder === "skills/mattpocock")
-				.map(({ name, folder }) => `${folder}/${name}`),
-			[
-				"code-review",
-				"codebase-design",
-				"diagnosing-bugs",
-				"domain-modeling",
-				"grill-me",
-				"grill-with-docs",
-				"grilling",
-				"handoff",
-				"implement",
-				"implement-spec",
-				"improve-codebase-architecture",
-				"pr",
-				"research",
-				"retro",
-				"setup-repo",
-				"to-questionnaire",
-				"to-spec",
-				"to-tickets",
-				"triage",
-				"wayfinder",
-				"wizard",
-				"writing-for-agents",
-			].map((name) => `skills/mattpocock/${name}`),
-		);
 		for (const name of ["poteto-mode", "setup-pstack"])
 			assert.equal(rowOf.get(name)?.status, "shipped", name);
 	});
@@ -709,7 +597,7 @@ describe("shipped skill tree", () => {
 			);
 		assert.deepEqual(
 			readdirSync(join(PACK_ROOT, "skills")).toSorted(),
-			["mattpocock", "merged", "pstack"],
+			["pstack"],
 			"every folder under skills/ holds inventory rows",
 		);
 		for (const path of W4P_FILES.filter((file) => file.endsWith(".md")))
@@ -1301,15 +1189,7 @@ describe("delegation contract", () => {
 				.filter((line) => paired.test(line))
 				.map((line) => ({ path, line })),
 		);
-		for (const path of [
-			"skills/pstack/recall/SKILL.md",
-			"skills/mattpocock/research/SKILL.md",
-			"skills/mattpocock/implement-spec/SKILL.md",
-			"skills/mattpocock/grilling/SKILL.md",
-			"skills/mattpocock/wayfinder/SKILL.md",
-			"skills/mattpocock/improve-codebase-architecture/SKILL.md",
-			"skills/mattpocock/codebase-design/DESIGN-IT-TWICE.md",
-		])
+		for (const path of ["skills/pstack/recall/SKILL.md"])
 			assert.ok(
 				prose.some((entry) => entry.path === path),
 				`${path}: the scan finds its task:<category> level`,
@@ -2060,12 +1940,11 @@ describe("methodology provenance", () => {
 	it("splits provenance by owner and records the inventory's pinned sources", () => {
 		assert.deepEqual(
 			readdirSync(join(PACK_ROOT, "test/fixtures/skill-provenance")).toSorted(),
-			[...Object.keys(PROVENANCE_OWNERS), MATTPOCOCK_FIXTURE, "merged"]
+			Object.keys(PROVENANCE_OWNERS)
 				.map((owner) => `${owner}.json`)
 				.toSorted(),
 		);
-		// Each wave fixture records the pstack upstreams' pins; the mattpocock
-		// fixture records its own (test/mattpocock-skills.test.ts).
+		// Each wave fixture records the pstack upstreams' pins.
 		for (const { owner, schemaVersion, sources } of provenanceFixtures) {
 			assert.equal(schemaVersion, 1, owner);
 			assert.deepEqual(
@@ -2077,7 +1956,7 @@ describe("methodology provenance", () => {
 	});
 
 	it("records exactly the shipped tree, each file inside its owner's skill directories", () => {
-		const paths = treeProvenance.map(({ path }) => path);
+		const paths = provenanceFiles.map(({ path }) => path);
 		assert.equal(new Set(paths).size, paths.length, "duplicate file entry");
 		assert.deepEqual(paths.toSorted(), SHIPPED_FILES);
 		for (const {
@@ -2101,7 +1980,7 @@ describe("methodology provenance", () => {
 	});
 
 	it("hashes every shipped file and classifies it as copied, adapted or new", () => {
-		for (const file of treeProvenance) {
+		for (const file of provenanceFiles) {
 			assert.equal(
 				sha256(readFileSync(join(PACK_ROOT, file.path))),
 				file.sha256,
@@ -2138,16 +2017,6 @@ describe("methodology provenance", () => {
 					(entry) => !superseded(owner, entry),
 				),
 			]);
-		accounted.push(
-			...mattpocockProvenance.files.flatMap(({ sources }) =>
-				sources.filter((use) => use.use === "primary"),
-			),
-			...mattpocockProvenance.planned,
-			...mattpocockProvenance.excluded,
-			...mergedProvenance.files.flatMap(({ sources }) =>
-				sources.filter((use) => use.use === "primary"),
-			),
-		);
 		const keys = accounted.map(sourceKey);
 		assert.equal(new Set(keys).size, keys.length, "source accounted twice");
 		for (const row of presentRows) {
@@ -2204,12 +2073,10 @@ describe("methodology provenance", () => {
 			? path
 			: undefined;
 	};
-	// The wave fixtures cite mimir and cursor; mattpocock's pin has its own
-	// checks in test/mattpocock-skills.test.ts.
+	// The wave fixtures cite mimir and cursor.
 	const checkouts: Record<SourceKey, string | undefined> = {
 		mimir: checkout("mimir"),
 		cursor: checkout("cursor"),
-		mattpocock: checkout("mattpocock"),
 	};
 	const blob = (source: SourceKey, path: string) => {
 		const { commit, root } = inventory.sources[source];
@@ -2287,14 +2154,13 @@ describe("methodology provenance", () => {
 
 	it("records each shipped script's mode as its primary source's mode", {
 		skip:
-			(!(checkouts.mimir && checkouts.cursor && checkouts.mattpocock) &&
-				"set PSTACK_MIMIR_SOURCE, PSTACK_CURSOR_SOURCE and PSTACK_MATTPOCOCK_SOURCE to checkouts containing the pinned commits") ||
+			(!(checkouts.mimir && checkouts.cursor) &&
+				"set PSTACK_MIMIR_SOURCE and PSTACK_CURSOR_SOURCE to checkouts containing the pinned commits") ||
 			(shippedScripts.length === 0 &&
 				"no scripts ship yet: log.sh with W4-B, check-plan.mjs with W4-P"),
 	}, () => {
 		for (const path of shippedScripts) {
-			// diagnosing-bugs' HITL template (#37) ships from mattpocock/skills.
-			const primary = treeProvenance
+			const primary = provenanceFiles
 				.find((file) => file.path === path)
 				?.sources.find(({ use }) => use === "primary");
 			assert.ok(primary, path);
@@ -2459,7 +2325,6 @@ describe("methodology provenance", () => {
 		assert.match(notices, /Copyright \(c\) 2026 Lauren Tan/);
 		assert.match(notices, /Copyright \(c\) 2026 Ivan Porto Carrero/);
 		assert.match(notices, /Copyright \(c\) 2026 HazAT/);
-		assert.match(notices, /Copyright \(c\) 2026 Matt Pocock/);
 		for (const { commit } of Object.values(inventory.sources)) {
 			assert.ok(notices.includes(commit));
 			assert.ok(read("docs/provenance.md").includes(commit));

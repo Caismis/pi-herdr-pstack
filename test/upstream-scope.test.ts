@@ -8,7 +8,6 @@ import { fileURLToPath } from "node:url";
 
 const PACK_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path: string) => readFileSync(join(PACK_ROOT, path), "utf8");
-const exists = (path: string) => existsSync(join(PACK_ROOT, path));
 const readJson = <T>(path: string): T => JSON.parse(read(path)) as T;
 const sha256 = (value: string | Buffer) =>
 	createHash("sha256").update(value).digest("hex");
@@ -41,13 +40,6 @@ type UpstreamScope = {
 // SAFETY: test-owned fixture; every field is asserted below.
 const fixture = readJson<{
 	schemaVersion: number;
-	/** The folder for skills drawn from more than one upstream (ADR-0003). */
-	merged: {
-		folder: string;
-		upstreams: string[];
-		provenance: string;
-		note: string;
-	};
 	upstreams: UpstreamScope[];
 }>("test/fixtures/upstream-scope.json");
 const scopeOf = (upstream: string) => {
@@ -153,11 +145,8 @@ describe("upstream pins (ADR-0003)", () => {
 		);
 	});
 
-	it("maps every folder under skills/ to exactly one upstream pin, or to the merged folder", () => {
-		const folders = [
-			...fixture.upstreams.map(({ folder }) => folder),
-			fixture.merged.folder,
-		];
+	it("maps every folder under skills/ to exactly one upstream pin", () => {
+		const folders = fixture.upstreams.map(({ folder }) => folder);
 		assert.equal(new Set(folders).size, folders.length, "folder pinned twice");
 		for (const folder of folders)
 			assert.match(folder, /^skills\/[a-z0-9-]+$/, folder);
@@ -169,53 +158,11 @@ describe("upstream pins (ADR-0003)", () => {
 			folders.toSorted(),
 		);
 		assert.equal(scope.folder, "skills/pstack");
-		assert.equal(fixture.merged.folder, "skills/merged");
-		// The merged folder combines pinned upstreams and has no pin of its own.
-		for (const upstream of fixture.merged.upstreams)
-			assert.ok(scopeOf(upstream), upstream);
-		assert.ok(fixture.merged.note.length > 40);
-		assert.ok(
-			exists(fixture.merged.provenance),
-			`${fixture.merged.provenance} is the merged files' provenance`,
-		);
-	});
-});
-
-describe("mattpocock pin", () => {
-	const record = scopeOf("mattpocock");
-
-	it("pins mattpocock/skills at the repository root, with skills as the one in-scope root", () => {
-		assert.equal(record.folder, "skills/mattpocock");
-		assert.equal(record.repository, "https://github.com/mattpocock/skills");
-		assert.equal(record.root, ".");
-		assert.deepEqual(record.inScope, ["skills"]);
-		assert.equal(inventory.sources.mattpocock.root, "skills");
-		// skills is accounted for by the inventory and test/fixtures/skill-provenance.
-		assert.deepEqual(record.files, []);
+		// ADR-0005: the pack ships pstack only, from one synced upstream.
 		assert.deepEqual(
-			record.outOfScope.map(({ path }) => path),
-			[".claude-plugin"],
+			fixture.upstreams.map(({ upstream }) => upstream),
+			["cursor"],
 		);
-		for (const { path, reason } of record.outOfScope)
-			assert.ok(reason.length > 40, path);
-		for (const { path, note } of record.unscoped) {
-			assert.ok(note.length > 20, path);
-			assert.ok(!record.inScope.includes(path), path);
-		}
-	});
-
-	it("watches the repository LICENSE, whose notice THIRD_PARTY_NOTICES.md reproduces", () => {
-		const watched = record.unscoped.filter(({ watch }) => watch);
-		assert.deepEqual(
-			watched.map(({ path }) => path),
-			["LICENSE"],
-		);
-		assert.match(watched[0].watch?.sha256 ?? "", /^[0-9a-f]{64}$/);
-		assert.ok(watched[0].watch?.reason.includes("THIRD_PARTY_NOTICES.md"));
-		const notices = read("THIRD_PARTY_NOTICES.md");
-		assert.match(notices, /Copyright \(c\) 2026 Matt Pocock/);
-		assert.ok(notices.includes(record.commit));
-		assert.ok(read("docs/provenance.md").includes("`mattpocock`"));
 	});
 });
 

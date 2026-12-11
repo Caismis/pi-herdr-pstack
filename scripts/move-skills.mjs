@@ -3,7 +3,7 @@
 // and rewrites the relative links between skills so they still resolve.
 // Usage: node scripts/move-skills.mjs <destination folder> <skill name>...
 // Run from the repository root, for example:
-//   node scripts/move-skills.mjs skills/merged tdd teach
+//   node scripts/move-skills.mjs skills/pstack tdd teach
 //
 // Skill markdown writes paths relative to its skill directory, and a path
 // that starts with `../` names another skill. Each such path is resolved from

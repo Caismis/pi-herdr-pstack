@@ -1,6 +1,6 @@
 {
 	"schemaVersion": 1,
-	"description": "Per-file content provenance for the W3-B skills: unslop, bro, technical-writing, no-comments (including references/comment-sicko.md), in-your-own-words, ketchup and sharpen. Owned by the W3-B writer; see test/skill-content.test.ts for the rules. teach and poteto-help moved to skills/merged (merged.json).",
+	"description": "Per-file content provenance for the W3-B skills: unslop, bro, technical-writing, teach, no-comments (including references/comment-sicko.md), poteto-help, in-your-own-words, ketchup and sharpen. Owned by the W3-B writer; see test/skill-content.test.ts for the rules.",
 	"sources": {
 		"mimir": {
 			"repository": "https://github.com/casualjim/pi-mimir",
@@ -75,9 +75,71 @@
 			"explanation": "Body of the pinned pi-mimir comment-sicko role file, shipped as the bare-delegate prompt that no-comments passes as systemPrompt (user decision D2). The frontmatter is dropped because this is a prompt, not a role. Its read-only reviewer description, which contradicted a body that deletes comments, is reworded as an opening paragraph: it deletes comments and suppressions, edits comments only and never application code, and reports touched files and deletion counts (D1). The persona line is kept verbatim. The /skill:how and /skill:why line is marked planned W4 with the interim rule (read the symbol, callers and history itself and report the skills unavailable). The dropped spawning: false and the tools change become one paragraph: bash is for reading and history, deletions go through the edit tool, and it does not commit, push or launch subagents. 'Report only.' becomes 'My last message is the report and nothing else.' so it no longer reads as read-only. W4 reconcile: the how/why planned W4 marker and interim fallback are retired; the line now says the delegate is a leaf and takes their single-pass path, tracing the symbol itself and launching nothing (fan-out section 1, gate G7)."
 		},
 		{
-			"path": "skills/pstack/technical-writing/SKILL.md",
-			"sha256": "6d19b0539842db6b5e1b937b8387f183ed1d2ff3dbb1a83a866f2f569f7e23be",
+			"path": "skills/pstack/poteto-help/SKILL.md",
+			"sha256": "cdb9ea3a3aeb9e893ebf27b141fef58b12b3186a88ea772dede5e5cc353b9292",
 			"status": "adapted",
+			"sources": [
+				{
+					"source": "cursor",
+					"path": "poteto-help/SKILL.md",
+					"sha256": "6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412",
+					"use": "primary"
+				}
+			],
+			"explanation": "Pi re-authoring that keeps the pinned Cursor file's structure: intent, need-finding question, Get set up, Start a task, Pick a skill with close calls, Playbooks and principles, Fix a run, Make pstack my own, Reply (user decision D4; pi-mimir has no copy). Removed as Cursor-only: /add-plugin and Customize, the ~/.cursor rules file, reasoning-budget ladder, auto and inherit-parent model refs, Option+Enter Custom Modes, the poteto agent type for subagents, cloud agents, /loop, cursor-team-kit and its commands, Cursor Plan Mode, cursor.com links and the ten ../../docs/guide pages, which this package does not ship. Replaced with what this package ships: the explicit pi-herdr-agents prerequisite and same-settings install, the /setup-pstack report and its single approved write with reload, sticky /poteto-mode on/task/status/off versus non-sticky /skill:poteto-mode, /skill:<name> invocation, explicit-only skills except setup-pstack, no named roles with bare delegates, and the writer gate that refuses /subagents-init. The routing table keeps all 27 non-principle inventory rows with W4 rows marked planned and an availability rule; the only external link is the public README (D5). Fix-a-run gains rows for refused enable, refused tasks, the writer gate and planned skills; the /loop and cloud-agent rows become an autonomous-run predicate row and a worktree row. W3 reconcile: retires the cross-batch planned W3 markers on the five W3-A rows; the availability paragraph names the 35 W3 skills; adds a 24-row principle sub-table routing to the shipped ../principle-*/SKILL.md leaves so every inventory row is routed; the setup-report claims now name the two skills the report actually resolves (poteto-mode and setup-pstack). W4 reconcile: every planned W4 marker and interim route is retired; the release paragraph names all 51 skills and 23 playbooks; the make-bot-ui row describes the Pi re-authoring (loopback, per-request pi -p, authorization for exposure or installs); scoped-down workflows (babysit, shipping, autopilots, orchestrate, worktree cleanup, reflect, recall, arena, swarm, interrogate, why) carry one-line limits; a symptom row covers idle coordinators and watcher advisories. Wave 4 fix round: the Shipping route also names its gh-only access, one-shot watcher waits and merge-queue report-and-stop. G5 adapts the setup nudge now in the cursor pin (1e56b291 / PR #509): when the answer depends on the six task categories and a session report does not show them set, ask once to run /setup-pstack (report only) or leave the categories as they are. Later says delegations that use an unset category fail and do not fall back to host defaults, because poteto-mode always passes task:<category>, until an approved /setup-pstack <request> write sets it. A category is unset only when the Config line ends with the missing-file sentence, or a present file (the Config line ends with space, open-paren, revision sha256:, 64 lowercase hex digits, close-paren, period) has the preference value (not set). Findings are not unset: host parseExactModelRef at 7d35371 trims the reference and both sides of the slash before the auth check, while setup.ts refProblem flags surrounding whitespace and a raw ref that is not an authenticated id, including spaces around the slash. The report withholds those strings, so it cannot show the post-trim result, and the nudge does not tell the user to write config because of a Finding. Any other Config-line ending is unknown. The preference value is compared whole to (not set), so a comma inside one model id cannot change the decision. The skill does not read or write herdr-agents config. The Cursor source hash is the pin blob. Pin move to ccb5507: the interrogate table says 'different models' instead of 'several models'. Cursor's Later line that every role keeps its default model is still uncopied; the Pi Later line still says unset task:<category> delegations fail. Sticky-mode context loading: the start-a-task guidance now describes the short checklist, automatic hub loading when its full text is absent, compaction recovery, and reuse for the task form. The drift symptom checks status before distinguishing an off switch from a model that skipped supplied instructions. Task-model init revision: an approved write from /subagents-init also sets a category. Init fix round: the writer-gate paragraph and the refused-write symptom row now say that a host with the task-model init protocol routes /subagents-init and /setup-pstack init through pstack's approval dialog, keep the older-host caveat (its /subagents-init direct write is refused and the alias reports init unsupported, so /setup-pstack <request> remains the path), and list why an init notice can say it did not start. Pin move to cursor/plugins 190d287: inventory count is 53; check-state and skill table cover formal verification create/maintain; setup step notes the optional verification and formal-verification gaps without Cursor slash invoke or Claude Code adapter. Pin move to cursor/plugins 8b3326d (pstack 0.15.30): upstream poteto-help adds only a /statechart skill-table row; not copied because statechart is flagged and not shipped (executable scripts + TLA+/TLC tooling dependency). Pin move to cursor/plugins bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7 (pstack 0.15.36): ships optional /skill:statechart table row (pack tla-ts, no Java); adds autopilot don't-merge phrasing; interrogate row follows arena prove-with-run; ketchup/ketchup-video/in-your-own-words/sharpen rows still uncopied. #35: /setup-pstack is no longer a read-only report and pstack has no writer gate. The setup steps describe the budget, category table and the host's approval dialog; the unset-category check reads the setup brief's Current choices lines instead of the retired report's Config line; troubleshooting names the host's refusals and /poteto-mode status for skill resolution. At 398a438 the Pi guide gains the reframe and Lean statechart routes, lists three setup budgets and distinguishes the retained Pi Orchestrate playbook from the current Cursor workflows. Pin move to 8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b: routing row for /skill:no-prose and the correct versus no-prose close call. ADR-0005 (pstack only): moved back from skills/merged to skills/pstack and the Matt Pocock content merged in #37 is removed (the flows and phase-boundaries references, the Matt Pocock's flows section and need-finding option, the code-review, prototype, flow, diagnosing-bugs, writing-for-agents and retro rows and their close calls, and the three-folder path sentence). The sibling-path sentence, 'Only setup-pstack can load from the user's words' with its troubleshooting rows, and 'What this release ships' with all 59 skills are restored."
+		},
+		{
+			"path": "skills/pstack/poteto-help/references/prompting.md",
+			"sha256": "f17d09bdc7459a7540fa969bf5ac262ab476b0da479fcc9fec20c1bdacf076f0",
+			"status": "adapted",
+			"sources": [
+				{
+					"source": "cursor",
+					"path": "poteto-help/references/prompting.md",
+					"sha256": "463f450c44a60afd001a2f69fdf8a5dea174351f339369b12ec3c41515e564d3",
+					"use": "primary"
+				}
+			],
+			"explanation": "Pinned Cursor file kept almost verbatim. /recall, /how, /why and /teach become /skill: invocations; recall, how and why lines are marked planned W4 with interim routes (point at the earlier Pi session file or branch per Session pickup; run the Investigation playbook). The 'give /loop that predicate' bullet, which relies on a Cursor feature, becomes 'write done as checks the agent can run after every step' (D5). 'chat' becomes 'session' and the new-task line names sticky /poteto-mode. W4 reconcile: the recall and how/why planned W4 markers and their interim steers are retired now that those skills ship."
+		},
+		{
+			"path": "skills/pstack/poteto-help/references/recipes.md",
+			"sha256": "87e8e9aa37f7cd79fdf0768ebdc332746035231c7621b46b0c2a672090f0730b",
+			"status": "adapted",
+			"sources": [
+				{
+					"source": "cursor",
+					"path": "poteto-help/references/recipes.md",
+					"sha256": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce",
+					"use": "primary"
+				}
+			],
+			"explanation": "Pinned Cursor recipes converted to Pi phrasing: every Cursor slash skill becomes /skill:<name>; /poteto-mode recipes stay because the command ships. Recipes that need W4 skills or playbooks (how, why, recall, architect, arena, interrogate, swarm, show-me-your-work, reflect, multi-phase plan, babysit, shipping, autopilot) keep their wording with a planned W4 marker, and tdd is marked planned W3; the intro says not to hand marked recipes out as working and to use the hub's interim route. The overnight recipe drops its /loop clause (D5) and keeps the rest, which the shipped Autonomous run playbook covers. The open-the-PR recipe notes that sending it is the authorization for an external action. The intro also explains sticky versus non-sticky invocation and the skill-relative path convention. W3 reconcile: the tdd recipe's planned W3 marker and the intro's planned W3 wording are retired. W4 reconcile: every planned W4 marker is retired; the intro's planned-recipe rule becomes a reminder that recipes which push, open PRs or merge need the grants their playbooks name, and the autopilot recipe asks the user to name them. Pin move to cursor/plugins 190d287: review-and-ship recipe for create/maintain-formal-verification-skill using /skill: forms. ketchup/sharpen recipe rows stay uncopied. Pin move to bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7: Dropped wording and autopilot don't-merge recipe; ketchup-video recipe not copied. Pin move to 8bfaf67c1ba86cbbbb066b8ab7e886e6594d093b: /skill:reframe understand recipe and /skill:no-prose review recipe. ADR-0005 (pstack only): moved back to skills/pstack/poteto-help and the 'Matt Pocock's flow' recipes section is removed."
+		},
+		{
+			"path": "skills/pstack/teach/SKILL.md",
+			"sha256": "f957b7a0efa3ab694127e3b1ba469a976ce6cd8dfc4756f65632eca4bfa1c207",
+			"status": "adapted",
+			"sources": [
+				{
+					"source": "mimir",
+					"path": "teach/SKILL.md",
+					"sha256": "bd286e5a6290673be2cd28aef7af2ec7f1fb138e6bce156ea657368c7e7fc8a4",
+					"use": "primary"
+				},
+				{
+					"source": "cursor",
+					"path": "teach/SKILL.md",
+					"sha256": "2c17f3c0a79536ca2fa3c20983def027ffd8abb4063d9bb3c97778b77557600d",
+					"use": "context"
+				}
+			],
+			"explanation": "Method, steps and voice rules kept from the pinned pi-mimir file (identical to Cursor). The how and why skills it runs are W4-A, so every line naming them carries a planned W4 marker, and a new paragraph plus step 2 give the interim rule: until they ship, orient and trace the code and its history yourself, say the skills were unavailable, never claim they ran, and keep why's confidence-language rule for your own reasons. The description gains the same marker. Step 5's image-generation tool, which is not a Pi or pi-herdr-agents tool, becomes conditional on the session exposing one, with a mermaid or ASCII fallback that is announced; no tool name is invented. The reply line keeps the threads to chase with how or why and says what to do until they ship. W4 reconcile: the how/why planned W4 markers, the interim paragraph and the interim step and reply clauses are retired now that both skills ship. Pin move to bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7: step 2 drops the sentence that kept why narrow by default, as upstream did. #36 merged it with Matt Pocock's teach in skills/merged; ADR-0005 (pstack only) restores the pstack skill in skills/pstack: the one-account explanation alone, with the Pi image-tool wording and the bf0c7cd step 2."
+		},
+		{
+			"path": "skills/pstack/technical-writing/SKILL.md",
+			"sha256": "d3b9323c7654ba43c267b346fb196ce7e5e0915e668bdb8d3610927e281a6431",
+			"status": "copied",
 			"sources": [
 				{
 					"source": "mimir",
@@ -92,7 +154,7 @@
 					"use": "context"
 				}
 			],
-			"explanation": "Pinned pi-mimir file (mimir is primary because it adds the review checklist that Cursor lacks and already uses Pi's /skill:technical-writing syntax), unchanged except for one added paragraph. #37 decision 6: an 'Audience: humans' paragraph after the intro says this skill governs prose for human readers, that instructions an agent reads and acts on (a skill, AGENTS.md, a doc an agent reaches through a pointer) follow the writing-for-agents skill (../../mattpocock/writing-for-agents/SKILL.md), and that where they conflict the reader decides: in a document for humans this skill wins; in a document for agents writing-for-agents wins, so its leading words stay even where this skill skips metaphors."
+			"explanation": "Byte-identical copy of the pinned pi-mimir file. Mimir is primary because it adds the review checklist that Cursor lacks and already uses Pi's /skill:technical-writing syntax. #37 had added an 'Audience: humans' paragraph pointing agent-facing documents at Matt Pocock's writing-for-agents; ADR-0005 (pstack only) removes it, restoring the copy."
 		},
 		{
 			"path": "skills/pstack/unslop/SKILL.md",

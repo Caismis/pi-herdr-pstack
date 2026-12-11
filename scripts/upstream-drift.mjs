@@ -3,8 +3,8 @@
 // Usage: npm run upstream:drift -- [options]
 //   --format markdown|json   output format (default markdown)
 //   --upstream <a,b>         only these upstreams (default: the synced upstreams with a
-//                            scope record, cursor and mattpocock; pi-mimir is frozen
-//                            and reported only when named, ADR-0004)
+//                            scope record, cursor; pi-mimir is frozen and reported
+//                            only when named, ADR-0004)
 //   --source <name>=<path>   checkout of an upstream (default PSTACK_<NAME>_SOURCE)
 //   --ref <name>=<ref>       target ref of an upstream (default: its default branch,
 //                            origin/HEAD, or HEAD when the checkout has no remote at all)
@@ -242,9 +242,6 @@ function changedPaths(git, from, to, root) {
 	);
 }
 
-// Path segments, under the skills root, that name one skill: mattpocock/skills
-// nests skills one bucket deep (engineering/tdd), the other upstreams do not.
-const SKILL_DEPTH = { mattpocock: 2 };
 // More new unaccounted files than this in one skill collapse to one Markdown row.
 const COLLAPSE_AFTER = 5;
 
@@ -409,7 +406,7 @@ function scopeStatus(accounting, path, inSkills, change) {
 
 /** Maps one changed path to a change item, or to an ignored one. */
 function classify(accounting, path, change) {
-	const { name, skillsRoot } = accounting;
+	const { skillsRoot } = accounting;
 	const top = path.split("/")[0];
 	const inSkills = under(path, skillsRoot);
 	const skillPath = inSkills ? posix.relative(skillsRoot || ".", path) : "";
@@ -417,10 +414,7 @@ function classify(accounting, path, change) {
 		path,
 		change,
 		area: inSkills ? "skills" : top,
-		group: skillPath
-			.split("/")
-			.slice(0, SKILL_DEPTH[name] ?? 1)
-			.join("/"),
+		group: skillPath.split("/").slice(0, 1).join("/"),
 		classification: "",
 		action: "decide",
 		skills: [],

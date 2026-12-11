@@ -604,7 +604,7 @@ describe("/setup-pstack init, removed in 1.0.0", () => {
 describe("skills that read the setup brief", () => {
 	it("quote the brief's heading and line shapes as the extension writes them", () => {
 		const help = readFileSync(
-			`${PACK_ROOT}/skills/merged/poteto-help/SKILL.md`,
+			`${PACK_ROOT}/skills/pstack/poteto-help/SKILL.md`,
 			"utf8",
 		);
 		const setup = readFileSync(

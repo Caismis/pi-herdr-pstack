@@ -4,7 +4,7 @@
 // Usage: npm run fixtures:upstream-scope -- <upstream> [<checkout>]
 // A skill in the merged folder cites files from more than one upstream; the
 // report also flags it when this upstream's source of it changed or vanished.
-// <upstream> names a record (cursor or mattpocock); <checkout> defaults to
+// <upstream> names a record (cursor); <checkout> defaults to
 // PSTACK_<UPSTREAM>_SOURCE. The older single-argument form
 // `npm run fixtures:upstream-scope -- <checkout>` still means cursor.
 // The checkout must hold the commit's blobs (a full clone): lazy fetching is
